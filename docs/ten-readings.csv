@@ -1,0 +1,721 @@
+Watchie build,Workload,Round,App,Sample,Local timestamp,CPU percent,Footprint M,Cumulative idle wakes,POWER
+Optimized,active,1,Watchie,1,2026-12-19T11:01:44,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,2,2026-12-19T11:01:45,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,3,2026-12-19T11:01:46,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,4,2026-12-19T11:01:47,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,5,2026-12-19T11:01:48,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,6,2026-12-19T11:01:49,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,7,2026-12-19T11:01:50,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,8,2026-12-19T11:01:51,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,9,2026-12-19T11:01:52,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,10,2026-12-19T11:01:54,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,11,2026-12-19T11:01:55,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,12,2026-12-19T11:01:56,0.3,19.0,5,0.3
+Optimized,active,1,Watchie,13,2026-12-19T11:01:57,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,14,2026-12-19T11:01:58,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,15,2026-12-19T11:01:59,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,16,2026-12-19T11:02:00,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,17,2026-12-19T11:02:01,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,18,2026-12-19T11:02:02,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,19,2026-12-19T11:02:03,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,20,2026-12-19T11:02:04,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,21,2026-12-19T11:02:05,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,22,2026-12-19T11:02:06,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,23,2026-12-19T11:02:07,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,24,2026-12-19T11:02:08,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,25,2026-12-19T11:02:09,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,26,2026-12-19T11:02:10,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,27,2026-12-19T11:02:11,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,28,2026-12-19T11:02:12,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,29,2026-12-19T11:02:13,0.1,19.0,5,0.1
+Optimized,active,1,Watchie,30,2026-12-19T11:02:14,0.1,19.0,5,0.1
+Optimized,active,1,Stats,1,2026-12-19T11:01:44,2.3,39.0,19,2.3
+Optimized,active,1,Stats,2,2026-12-19T11:01:45,1.6,39.0,19,1.6
+Optimized,active,1,Stats,3,2026-12-19T11:01:46,1.5,39.0,19,1.5
+Optimized,active,1,Stats,4,2026-12-19T11:01:47,1.7,39.0,19,1.7
+Optimized,active,1,Stats,5,2026-12-19T11:01:48,1.3,39.0,19,1.3
+Optimized,active,1,Stats,6,2026-12-19T11:01:49,1.2,39.0,19,1.2
+Optimized,active,1,Stats,7,2026-12-19T11:01:50,1.3,39.0,19,1.3
+Optimized,active,1,Stats,8,2026-12-19T11:01:51,1.2,39.0,19,1.2
+Optimized,active,1,Stats,9,2026-12-19T11:01:52,1.2,39.0,19,1.2
+Optimized,active,1,Stats,10,2026-12-19T11:01:54,1.1,39.0,19,1.1
+Optimized,active,1,Stats,11,2026-12-19T11:01:55,1.2,39.0,19,1.2
+Optimized,active,1,Stats,12,2026-12-19T11:01:56,1.2,39.0,19,1.2
+Optimized,active,1,Stats,13,2026-12-19T11:01:57,1.2,39.0,19,1.2
+Optimized,active,1,Stats,14,2026-12-19T11:01:58,1.2,39.0,19,1.2
+Optimized,active,1,Stats,15,2026-12-19T11:01:59,1.2,39.0,19,1.2
+Optimized,active,1,Stats,16,2026-12-19T11:02:00,1.1,39.0,19,1.1
+Optimized,active,1,Stats,17,2026-12-19T11:02:01,1.5,39.0,19,1.5
+Optimized,active,1,Stats,18,2026-12-19T11:02:02,1.7,39.0,19,1.7
+Optimized,active,1,Stats,19,2026-12-19T11:02:03,1.2,39.0,19,1.2
+Optimized,active,1,Stats,20,2026-12-19T11:02:04,1.6,39.0,19,1.6
+Optimized,active,1,Stats,21,2026-12-19T11:02:05,2.8,39.0,19,2.8
+Optimized,active,1,Stats,22,2026-12-19T11:02:06,1.2,39.0,19,1.2
+Optimized,active,1,Stats,23,2026-12-19T11:02:07,1.2,39.0,19,1.2
+Optimized,active,1,Stats,24,2026-12-19T11:02:08,1.2,39.0,19,1.2
+Optimized,active,1,Stats,25,2026-12-19T11:02:09,1.2,39.0,19,1.2
+Optimized,active,1,Stats,26,2026-12-19T11:02:10,1.4,39.0,19,1.4
+Optimized,active,1,Stats,27,2026-12-19T11:02:11,1.1,39.0,19,1.1
+Optimized,active,1,Stats,28,2026-12-19T11:02:12,1.2,39.0,19,1.2
+Optimized,active,1,Stats,29,2026-12-19T11:02:13,1.2,39.0,19,1.2
+Optimized,active,1,Stats,30,2026-12-19T11:02:14,0.9,39.0,19,0.9
+Optimized,idle,1,Watchie,1,2026-12-19T11:01:10,0.5,19.0,3,0.5
+Optimized,idle,1,Watchie,2,2026-12-19T11:01:11,0.6,19.0,3,0.6
+Optimized,idle,1,Watchie,3,2026-12-19T11:01:12,0.6,19.0,3,0.6
+Optimized,idle,1,Watchie,4,2026-12-19T11:01:13,0.3,19.0,3,0.3
+Optimized,idle,1,Watchie,5,2026-12-19T11:01:15,0.3,19.0,3,0.3
+Optimized,idle,1,Watchie,6,2026-12-19T11:01:16,0.4,19.0,3,0.4
+Optimized,idle,1,Watchie,7,2026-12-19T11:01:17,0.1,19.0,3,0.1
+Optimized,idle,1,Watchie,8,2026-12-19T11:01:18,0.5,19.0,3,0.5
+Optimized,idle,1,Watchie,9,2026-12-19T11:01:19,0.4,19.0,3,0.4
+Optimized,idle,1,Watchie,10,2026-12-19T11:01:20,0.5,19.0,4,0.6
+Optimized,idle,1,Watchie,11,2026-12-19T11:01:21,0.4,19.0,4,0.4
+Optimized,idle,1,Watchie,12,2026-12-19T11:01:22,0.5,19.0,4,0.5
+Optimized,idle,1,Watchie,13,2026-12-19T11:01:23,0.5,19.0,4,0.5
+Optimized,idle,1,Watchie,14,2026-12-19T11:01:24,0.5,19.0,4,0.5
+Optimized,idle,1,Watchie,15,2026-12-19T11:01:25,0.4,19.0,4,0.4
+Optimized,idle,1,Watchie,16,2026-12-19T11:01:26,0.4,19.0,4,0.4
+Optimized,idle,1,Watchie,17,2026-12-19T11:01:27,0.4,19.0,4,0.4
+Optimized,idle,1,Watchie,18,2026-12-19T11:01:29,0.4,19.0,4,0.4
+Optimized,idle,1,Watchie,19,2026-12-19T11:01:30,0.5,19.0,4,0.5
+Optimized,idle,1,Watchie,20,2026-12-19T11:01:31,0.4,19.0,4,0.4
+Optimized,idle,1,Watchie,21,2026-12-19T11:01:32,0.5,19.0,4,0.5
+Optimized,idle,1,Watchie,22,2026-12-19T11:01:33,0.4,19.0,4,0.4
+Optimized,idle,1,Watchie,23,2026-12-19T11:01:34,0.6,19.0,4,0.6
+Optimized,idle,1,Watchie,24,2026-12-19T11:01:35,0.5,19.0,4,0.5
+Optimized,idle,1,Watchie,25,2026-12-19T11:01:36,0.5,19.0,4,0.5
+Optimized,idle,1,Watchie,26,2026-12-19T11:01:37,0.5,19.0,5,0.5
+Optimized,idle,1,Watchie,27,2026-12-19T11:01:38,0.5,19.0,5,0.5
+Optimized,idle,1,Watchie,28,2026-12-19T11:01:39,0.4,19.0,5,0.4
+Optimized,idle,1,Watchie,29,2026-12-19T11:01:40,0.4,19.0,5,0.4
+Optimized,idle,1,Watchie,30,2026-12-19T11:01:42,0.5,19.0,5,0.5
+Optimized,idle,1,Stats,1,2026-12-19T11:01:10,3.9,40.0,9,4.0
+Optimized,idle,1,Stats,2,2026-12-19T11:01:11,3.2,39.0,9,3.2
+Optimized,idle,1,Stats,3,2026-12-19T11:01:12,1.6,39.0,9,1.6
+Optimized,idle,1,Stats,4,2026-12-19T11:01:13,2.1,39.0,9,2.1
+Optimized,idle,1,Stats,5,2026-12-19T11:01:15,3.6,39.0,9,3.6
+Optimized,idle,1,Stats,6,2026-12-19T11:01:16,4.6,39.0,9,4.6
+Optimized,idle,1,Stats,7,2026-12-19T11:01:17,3.1,39.0,9,3.1
+Optimized,idle,1,Stats,8,2026-12-19T11:01:18,3.6,39.0,9,3.6
+Optimized,idle,1,Stats,9,2026-12-19T11:01:19,3.2,39.0,9,3.2
+Optimized,idle,1,Stats,10,2026-12-19T11:01:20,3.6,39.0,9,3.6
+Optimized,idle,1,Stats,11,2026-12-19T11:01:21,2.7,39.0,9,2.7
+Optimized,idle,1,Stats,12,2026-12-19T11:01:22,2.9,39.0,10,3.0
+Optimized,idle,1,Stats,13,2026-12-19T11:01:23,3.8,39.0,10,3.8
+Optimized,idle,1,Stats,14,2026-12-19T11:01:24,3.7,39.0,10,3.7
+Optimized,idle,1,Stats,15,2026-12-19T11:01:25,3.6,39.0,12,3.7
+Optimized,idle,1,Stats,16,2026-12-19T11:01:26,3.2,39.0,13,3.2
+Optimized,idle,1,Stats,17,2026-12-19T11:01:27,3.6,39.0,14,3.6
+Optimized,idle,1,Stats,18,2026-12-19T11:01:29,3.6,39.0,15,3.7
+Optimized,idle,1,Stats,19,2026-12-19T11:01:30,2.7,39.0,16,2.8
+Optimized,idle,1,Stats,20,2026-12-19T11:01:31,4.1,39.0,17,4.2
+Optimized,idle,1,Stats,21,2026-12-19T11:01:32,4.9,39.0,18,4.9
+Optimized,idle,1,Stats,22,2026-12-19T11:01:33,3.6,39.0,18,3.6
+Optimized,idle,1,Stats,23,2026-12-19T11:01:34,2.4,39.0,18,2.4
+Optimized,idle,1,Stats,24,2026-12-19T11:01:35,3.7,39.0,19,3.8
+Optimized,idle,1,Stats,25,2026-12-19T11:01:36,3.8,39.0,19,3.8
+Optimized,idle,1,Stats,26,2026-12-19T11:01:37,3.6,39.0,19,3.6
+Optimized,idle,1,Stats,27,2026-12-19T11:01:38,3.2,39.0,19,3.2
+Optimized,idle,1,Stats,28,2026-12-19T11:01:39,3.0,39.0,19,3.0
+Optimized,idle,1,Stats,29,2026-12-19T11:01:40,4.1,39.0,19,4.1
+Optimized,idle,1,Stats,30,2026-12-19T11:01:42,1.2,39.0,19,1.2
+Optimized,active,2,Watchie,1,2026-12-19T11:02:17,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,2,2026-12-19T11:02:18,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,3,2026-12-19T11:02:19,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,4,2026-12-19T11:02:20,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,5,2026-12-19T11:02:21,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,6,2026-12-19T11:02:22,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,7,2026-12-19T11:02:23,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,8,2026-12-19T11:02:24,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,9,2026-12-19T11:02:25,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,10,2026-12-19T11:02:26,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,11,2026-12-19T11:02:27,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,12,2026-12-19T11:02:28,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,13,2026-12-19T11:02:30,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,14,2026-12-19T11:02:31,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,15,2026-12-19T11:02:32,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,16,2026-12-19T11:02:33,0.3,19.0,5,0.3
+Optimized,active,2,Watchie,17,2026-12-19T11:02:34,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,18,2026-12-19T11:02:35,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,19,2026-12-19T11:02:36,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,20,2026-12-19T11:02:37,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,21,2026-12-19T11:02:38,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,22,2026-12-19T11:02:39,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,23,2026-12-19T11:02:40,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,24,2026-12-19T11:02:41,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,25,2026-12-19T11:02:42,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,26,2026-12-19T11:02:43,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,27,2026-12-19T11:02:44,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,28,2026-12-19T11:02:45,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,29,2026-12-19T11:02:46,0.1,19.0,5,0.1
+Optimized,active,2,Watchie,30,2026-12-19T11:02:47,0.1,19.0,5,0.1
+Optimized,active,2,Stats,1,2026-12-19T11:02:17,1.1,39.0,19,1.1
+Optimized,active,2,Stats,2,2026-12-19T11:02:18,1.1,39.0,19,1.1
+Optimized,active,2,Stats,3,2026-12-19T11:02:19,3.2,39.0,19,3.2
+Optimized,active,2,Stats,4,2026-12-19T11:02:20,1.4,39.0,19,1.4
+Optimized,active,2,Stats,5,2026-12-19T11:02:21,1.2,39.0,19,1.2
+Optimized,active,2,Stats,6,2026-12-19T11:02:22,1.4,39.0,19,1.4
+Optimized,active,2,Stats,7,2026-12-19T11:02:23,1.2,39.0,19,1.2
+Optimized,active,2,Stats,8,2026-12-19T11:02:24,1.2,39.0,19,1.2
+Optimized,active,2,Stats,9,2026-12-19T11:02:25,1.2,39.0,19,1.2
+Optimized,active,2,Stats,10,2026-12-19T11:02:26,1.2,39.0,19,1.2
+Optimized,active,2,Stats,11,2026-12-19T11:02:27,1.2,39.0,19,1.2
+Optimized,active,2,Stats,12,2026-12-19T11:02:28,1.1,39.0,19,1.1
+Optimized,active,2,Stats,13,2026-12-19T11:02:30,1.2,39.0,19,1.2
+Optimized,active,2,Stats,14,2026-12-19T11:02:31,1.6,39.0,19,1.6
+Optimized,active,2,Stats,15,2026-12-19T11:02:32,1.2,39.0,19,1.2
+Optimized,active,2,Stats,16,2026-12-19T11:02:33,1.2,39.0,19,1.2
+Optimized,active,2,Stats,17,2026-12-19T11:02:34,1.2,39.0,19,1.2
+Optimized,active,2,Stats,18,2026-12-19T11:02:35,1.1,39.0,19,1.1
+Optimized,active,2,Stats,19,2026-12-19T11:02:36,1.8,39.0,19,1.8
+Optimized,active,2,Stats,20,2026-12-19T11:02:37,1.2,39.0,19,1.2
+Optimized,active,2,Stats,21,2026-12-19T11:02:38,1.3,39.0,19,1.3
+Optimized,active,2,Stats,22,2026-12-19T11:02:39,1.3,39.0,19,1.3
+Optimized,active,2,Stats,23,2026-12-19T11:02:40,1.3,39.0,19,1.3
+Optimized,active,2,Stats,24,2026-12-19T11:02:41,1.4,39.0,19,1.4
+Optimized,active,2,Stats,25,2026-12-19T11:02:42,2.5,39.0,19,2.5
+Optimized,active,2,Stats,26,2026-12-19T11:02:43,1.2,39.0,19,1.2
+Optimized,active,2,Stats,27,2026-12-19T11:02:44,1.2,39.0,19,1.2
+Optimized,active,2,Stats,28,2026-12-19T11:02:45,1.6,39.0,19,1.6
+Optimized,active,2,Stats,29,2026-12-19T11:02:46,1.2,39.0,19,1.2
+Optimized,active,2,Stats,30,2026-12-19T11:02:47,1.2,39.0,19,1.2
+Optimized,idle,2,Watchie,1,2026-12-19T11:02:50,0.5,19.0,5,0.5
+Optimized,idle,2,Watchie,2,2026-12-19T11:02:51,0.6,19.0,5,0.6
+Optimized,idle,2,Watchie,3,2026-12-19T11:02:52,0.5,19.0,6,0.5
+Optimized,idle,2,Watchie,4,2026-12-19T11:02:53,0.5,19.0,7,0.5
+Optimized,idle,2,Watchie,5,2026-12-19T11:02:54,0.5,19.0,7,0.5
+Optimized,idle,2,Watchie,6,2026-12-19T11:02:55,0.4,19.0,7,0.4
+Optimized,idle,2,Watchie,7,2026-12-19T11:02:56,0.5,19.0,7,0.5
+Optimized,idle,2,Watchie,8,2026-12-19T11:02:57,0.3,19.0,7,0.3
+Optimized,idle,2,Watchie,9,2026-12-19T11:02:59,0.2,19.0,8,0.3
+Optimized,idle,2,Watchie,10,2026-12-19T11:03:00,0.6,19.0,9,0.6
+Optimized,idle,2,Watchie,11,2026-12-19T11:03:01,0.4,19.0,9,0.4
+Optimized,idle,2,Watchie,12,2026-12-19T11:03:02,0.5,19.0,9,0.5
+Optimized,idle,2,Watchie,13,2026-12-19T11:03:03,0.4,19.0,10,0.5
+Optimized,idle,2,Watchie,14,2026-12-19T11:03:04,0.4,19.0,10,0.4
+Optimized,idle,2,Watchie,15,2026-12-19T11:03:05,0.4,19.0,10,0.4
+Optimized,idle,2,Watchie,16,2026-12-19T11:03:06,0.5,19.0,10,0.5
+Optimized,idle,2,Watchie,17,2026-12-19T11:03:07,0.5,19.0,10,0.5
+Optimized,idle,2,Watchie,18,2026-12-19T11:03:08,0.5,19.0,10,0.5
+Optimized,idle,2,Watchie,19,2026-12-19T11:03:09,0.4,19.0,10,0.4
+Optimized,idle,2,Watchie,20,2026-12-19T11:03:10,0.3,19.0,10,0.3
+Optimized,idle,2,Watchie,21,2026-12-19T11:03:12,0.4,19.0,10,0.4
+Optimized,idle,2,Watchie,22,2026-12-19T11:03:13,0.1,19.0,11,0.2
+Optimized,idle,2,Watchie,23,2026-12-19T11:03:14,0.6,19.0,11,0.6
+Optimized,idle,2,Watchie,24,2026-12-19T11:03:15,0.5,19.0,12,0.6
+Optimized,idle,2,Watchie,25,2026-12-19T11:03:16,0.4,19.0,12,0.4
+Optimized,idle,2,Watchie,26,2026-12-19T11:03:17,0.4,19.0,12,0.4
+Optimized,idle,2,Watchie,27,2026-12-19T11:03:18,0.5,19.0,12,0.5
+Optimized,idle,2,Watchie,28,2026-12-19T11:03:19,0.3,19.0,12,0.3
+Optimized,idle,2,Watchie,29,2026-12-19T11:03:20,0.4,19.0,12,0.4
+Optimized,idle,2,Watchie,30,2026-12-19T11:03:21,0.5,19.0,12,0.5
+Optimized,idle,2,Stats,1,2026-12-19T11:02:50,3.1,39.0,19,3.1
+Optimized,idle,2,Stats,2,2026-12-19T11:02:51,2.6,39.0,19,2.6
+Optimized,idle,2,Stats,3,2026-12-19T11:02:52,4.0,39.0,20,4.0
+Optimized,idle,2,Stats,4,2026-12-19T11:02:53,3.7,39.0,20,3.7
+Optimized,idle,2,Stats,5,2026-12-19T11:02:54,2.9,39.0,20,2.9
+Optimized,idle,2,Stats,6,2026-12-19T11:02:55,3.4,39.0,20,3.4
+Optimized,idle,2,Stats,7,2026-12-19T11:02:56,3.6,39.0,21,3.7
+Optimized,idle,2,Stats,8,2026-12-19T11:02:57,3.6,39.0,21,3.6
+Optimized,idle,2,Stats,9,2026-12-19T11:02:59,3.7,39.0,21,3.7
+Optimized,idle,2,Stats,10,2026-12-19T11:03:00,2.7,39.0,21,2.7
+Optimized,idle,2,Stats,11,2026-12-19T11:03:01,3.8,39.0,22,3.8
+Optimized,idle,2,Stats,12,2026-12-19T11:03:02,3.3,39.0,24,3.4
+Optimized,idle,2,Stats,13,2026-12-19T11:03:03,5.1,39.0,24,5.1
+Optimized,idle,2,Stats,14,2026-12-19T11:03:04,2.1,39.0,24,2.1
+Optimized,idle,2,Stats,15,2026-12-19T11:03:05,3.2,39.0,24,3.2
+Optimized,idle,2,Stats,16,2026-12-19T11:03:06,3.6,39.0,25,3.7
+Optimized,idle,2,Stats,17,2026-12-19T11:03:07,4.7,39.0,25,4.7
+Optimized,idle,2,Stats,18,2026-12-19T11:03:08,3.6,39.0,25,3.6
+Optimized,idle,2,Stats,19,2026-12-19T11:03:09,3.6,39.0,27,3.7
+Optimized,idle,2,Stats,20,2026-12-19T11:03:10,3.4,39.0,27,3.4
+Optimized,idle,2,Stats,21,2026-12-19T11:03:12,3.8,39.0,28,3.8
+Optimized,idle,2,Stats,22,2026-12-19T11:03:13,3.3,39.0,28,3.3
+Optimized,idle,2,Stats,23,2026-12-19T11:03:14,3.5,39.0,28,3.5
+Optimized,idle,2,Stats,24,2026-12-19T11:03:15,3.4,39.0,29,3.4
+Optimized,idle,2,Stats,25,2026-12-19T11:03:16,3.1,39.0,30,3.2
+Optimized,idle,2,Stats,26,2026-12-19T11:03:17,3.0,39.0,31,3.0
+Optimized,idle,2,Stats,27,2026-12-19T11:03:18,1.8,39.0,32,1.8
+Optimized,idle,2,Stats,28,2026-12-19T11:03:19,3.7,40.0,32,3.7
+Optimized,idle,2,Stats,29,2026-12-19T11:03:20,2.8,40.0,32,2.8
+Optimized,idle,2,Stats,30,2026-12-19T11:03:21,3.8,40.0,33,3.9
+Optimized,active,3,Watchie,1,2026-12-19T11:03:58,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,2,2026-12-19T11:03:59,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,3,2026-12-19T11:04:00,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,4,2026-12-19T11:04:01,0.3,19.0,14,0.3
+Optimized,active,3,Watchie,5,2026-12-19T11:04:02,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,6,2026-12-19T11:04:03,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,7,2026-12-19T11:04:04,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,8,2026-12-19T11:04:05,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,9,2026-12-19T11:04:06,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,10,2026-12-19T11:04:07,0.3,19.0,14,0.3
+Optimized,active,3,Watchie,11,2026-12-19T11:04:08,0.3,19.0,14,0.3
+Optimized,active,3,Watchie,12,2026-12-19T11:04:09,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,13,2026-12-19T11:04:10,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,14,2026-12-19T11:04:12,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,15,2026-12-19T11:04:13,0.3,19.0,14,0.3
+Optimized,active,3,Watchie,16,2026-12-19T11:04:14,0.0,19.0,14,0.0
+Optimized,active,3,Watchie,17,2026-12-19T11:04:15,0.3,19.0,14,0.3
+Optimized,active,3,Watchie,18,2026-12-19T11:04:16,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,19,2026-12-19T11:04:17,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,20,2026-12-19T11:04:18,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,21,2026-12-19T11:04:19,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,22,2026-12-19T11:04:20,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,23,2026-12-19T11:04:21,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,24,2026-12-19T11:04:22,0.2,19.0,14,0.2
+Optimized,active,3,Watchie,25,2026-12-19T11:04:23,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,26,2026-12-19T11:04:24,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,27,2026-12-19T11:04:25,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,28,2026-12-19T11:04:26,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,29,2026-12-19T11:04:27,0.1,19.0,14,0.1
+Optimized,active,3,Watchie,30,2026-12-19T11:04:28,0.1,19.0,14,0.1
+Optimized,active,3,Stats,1,2026-12-19T11:03:58,1.6,40.0,37,1.6
+Optimized,active,3,Stats,2,2026-12-19T11:03:59,1.5,40.0,37,1.5
+Optimized,active,3,Stats,3,2026-12-19T11:04:00,1.5,40.0,37,1.5
+Optimized,active,3,Stats,4,2026-12-19T11:04:01,3.1,40.0,37,3.1
+Optimized,active,3,Stats,5,2026-12-19T11:04:02,1.4,40.0,37,1.4
+Optimized,active,3,Stats,6,2026-12-19T11:04:03,1.7,40.0,37,1.7
+Optimized,active,3,Stats,7,2026-12-19T11:04:04,4.1,40.0,37,4.1
+Optimized,active,3,Stats,8,2026-12-19T11:04:05,1.4,40.0,37,1.4
+Optimized,active,3,Stats,9,2026-12-19T11:04:06,1.9,40.0,37,1.9
+Optimized,active,3,Stats,10,2026-12-19T11:04:07,2.1,40.0,37,2.1
+Optimized,active,3,Stats,11,2026-12-19T11:04:08,1.8,40.0,37,1.8
+Optimized,active,3,Stats,12,2026-12-19T11:04:09,1.4,40.0,37,1.4
+Optimized,active,3,Stats,13,2026-12-19T11:04:10,1.5,40.0,37,1.5
+Optimized,active,3,Stats,14,2026-12-19T11:04:12,2.2,40.0,37,2.2
+Optimized,active,3,Stats,15,2026-12-19T11:04:13,1.7,40.0,37,1.7
+Optimized,active,3,Stats,16,2026-12-19T11:04:14,1.2,40.0,37,1.2
+Optimized,active,3,Stats,17,2026-12-19T11:04:15,1.3,40.0,37,1.3
+Optimized,active,3,Stats,18,2026-12-19T11:04:16,1.7,40.0,37,1.7
+Optimized,active,3,Stats,19,2026-12-19T11:04:17,1.6,40.0,37,1.6
+Optimized,active,3,Stats,20,2026-12-19T11:04:18,1.2,40.0,37,1.2
+Optimized,active,3,Stats,21,2026-12-19T11:04:19,1.1,40.0,37,1.1
+Optimized,active,3,Stats,22,2026-12-19T11:04:20,1.1,40.0,37,1.1
+Optimized,active,3,Stats,23,2026-12-19T11:04:21,1.4,39.0,37,1.4
+Optimized,active,3,Stats,24,2026-12-19T11:04:22,1.0,39.0,37,1.0
+Optimized,active,3,Stats,25,2026-12-19T11:04:23,2.7,39.0,37,2.7
+Optimized,active,3,Stats,26,2026-12-19T11:04:24,1.1,40.0,37,1.1
+Optimized,active,3,Stats,27,2026-12-19T11:04:25,1.8,40.0,37,1.8
+Optimized,active,3,Stats,28,2026-12-19T11:04:26,1.3,40.0,37,1.3
+Optimized,active,3,Stats,29,2026-12-19T11:04:27,2.1,40.0,37,2.1
+Optimized,active,3,Stats,30,2026-12-19T11:04:28,2.0,40.0,37,2.0
+Optimized,idle,3,Watchie,1,2026-12-19T11:03:24,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,2,2026-12-19T11:03:25,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,3,2026-12-19T11:03:26,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,4,2026-12-19T11:03:27,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,5,2026-12-19T11:03:28,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,6,2026-12-19T11:03:29,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,7,2026-12-19T11:03:30,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,8,2026-12-19T11:03:31,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,9,2026-12-19T11:03:32,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,10,2026-12-19T11:03:34,0.2,19.0,13,0.2
+Optimized,idle,3,Watchie,11,2026-12-19T11:03:35,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,12,2026-12-19T11:03:36,0.3,19.0,13,0.3
+Optimized,idle,3,Watchie,13,2026-12-19T11:03:37,0.2,19.0,13,0.2
+Optimized,idle,3,Watchie,14,2026-12-19T11:03:38,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,15,2026-12-19T11:03:39,0.3,19.0,13,0.3
+Optimized,idle,3,Watchie,16,2026-12-19T11:03:40,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,17,2026-12-19T11:03:41,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,18,2026-12-19T11:03:42,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,19,2026-12-19T11:03:43,0.6,19.0,13,0.6
+Optimized,idle,3,Watchie,20,2026-12-19T11:03:44,0.5,19.0,13,0.5
+Optimized,idle,3,Watchie,21,2026-12-19T11:03:45,0.4,19.0,13,0.4
+Optimized,idle,3,Watchie,22,2026-12-19T11:03:47,0.2,19.0,14,0.2
+Optimized,idle,3,Watchie,23,2026-12-19T11:03:48,0.5,19.0,14,0.5
+Optimized,idle,3,Watchie,24,2026-12-19T11:03:49,0.4,19.0,14,0.4
+Optimized,idle,3,Watchie,25,2026-12-19T11:03:50,0.4,19.0,14,0.4
+Optimized,idle,3,Watchie,26,2026-12-19T11:03:51,0.2,19.0,14,0.2
+Optimized,idle,3,Watchie,27,2026-12-19T11:03:52,0.2,19.0,14,0.2
+Optimized,idle,3,Watchie,28,2026-12-19T11:03:53,0.5,19.0,14,0.5
+Optimized,idle,3,Watchie,29,2026-12-19T11:03:54,0.4,19.0,14,0.4
+Optimized,idle,3,Watchie,30,2026-12-19T11:03:55,0.4,19.0,14,0.4
+Optimized,idle,3,Stats,1,2026-12-19T11:03:24,5.2,40.0,33,5.2
+Optimized,idle,3,Stats,2,2026-12-19T11:03:25,3.8,40.0,33,3.8
+Optimized,idle,3,Stats,3,2026-12-19T11:03:26,2.4,40.0,33,2.4
+Optimized,idle,3,Stats,4,2026-12-19T11:03:27,3.3,40.0,33,3.3
+Optimized,idle,3,Stats,5,2026-12-19T11:03:28,3.9,40.0,33,3.9
+Optimized,idle,3,Stats,6,2026-12-19T11:03:29,2.9,39.0,33,2.9
+Optimized,idle,3,Stats,7,2026-12-19T11:03:30,4.1,40.0,34,4.2
+Optimized,idle,3,Stats,8,2026-12-19T11:03:31,3.4,40.0,34,3.4
+Optimized,idle,3,Stats,9,2026-12-19T11:03:32,3.0,40.0,34,3.0
+Optimized,idle,3,Stats,10,2026-12-19T11:03:34,3.0,40.0,34,3.0
+Optimized,idle,3,Stats,11,2026-12-19T11:03:35,3.4,40.0,34,3.4
+Optimized,idle,3,Stats,12,2026-12-19T11:03:36,2.9,39.0,34,2.9
+Optimized,idle,3,Stats,13,2026-12-19T11:03:37,3.7,39.0,34,3.7
+Optimized,idle,3,Stats,14,2026-12-19T11:03:38,2.8,39.0,34,2.8
+Optimized,idle,3,Stats,15,2026-12-19T11:03:39,2.8,39.0,34,2.8
+Optimized,idle,3,Stats,16,2026-12-19T11:03:40,2.4,39.0,34,2.4
+Optimized,idle,3,Stats,17,2026-12-19T11:03:41,3.4,39.0,34,3.4
+Optimized,idle,3,Stats,18,2026-12-19T11:03:42,2.4,39.0,34,2.4
+Optimized,idle,3,Stats,19,2026-12-19T11:03:43,3.7,39.0,34,3.7
+Optimized,idle,3,Stats,20,2026-12-19T11:03:44,2.8,39.0,34,2.8
+Optimized,idle,3,Stats,21,2026-12-19T11:03:45,3.0,39.0,34,3.0
+Optimized,idle,3,Stats,22,2026-12-19T11:03:47,2.6,39.0,34,2.6
+Optimized,idle,3,Stats,23,2026-12-19T11:03:48,1.7,40.0,36,1.8
+Optimized,idle,3,Stats,24,2026-12-19T11:03:49,3.3,39.0,36,3.3
+Optimized,idle,3,Stats,25,2026-12-19T11:03:50,3.7,39.0,36,3.7
+Optimized,idle,3,Stats,26,2026-12-19T11:03:51,4.0,39.0,37,4.1
+Optimized,idle,3,Stats,27,2026-12-19T11:03:52,2.9,40.0,37,2.9
+Optimized,idle,3,Stats,28,2026-12-19T11:03:53,2.2,39.0,37,2.2
+Optimized,idle,3,Stats,29,2026-12-19T11:03:54,3.8,39.0,37,3.8
+Optimized,idle,3,Stats,30,2026-12-19T11:03:55,5.3,40.0,37,5.3
+Previous build,active,1,Watchie,1,2026-12-19T10:43:37,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,2,2026-12-19T10:43:38,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,3,2026-12-19T10:43:39,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,4,2026-12-19T10:43:40,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,5,2026-12-19T10:43:41,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,6,2026-12-19T10:43:42,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,7,2026-12-19T10:43:43,0.6,19.0,17,0.6
+Previous build,active,1,Watchie,8,2026-12-19T10:43:44,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,9,2026-12-19T10:43:45,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,10,2026-12-19T10:43:46,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,11,2026-12-19T10:43:47,0.7,18.0,17,0.7
+Previous build,active,1,Watchie,12,2026-12-19T10:43:48,0.8,18.0,17,0.8
+Previous build,active,1,Watchie,13,2026-12-19T10:43:49,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,14,2026-12-19T10:43:50,0.7,18.0,17,0.7
+Previous build,active,1,Watchie,15,2026-12-19T10:43:51,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,16,2026-12-19T10:43:52,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,17,2026-12-19T10:43:53,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,18,2026-12-19T10:43:54,0.6,19.0,17,0.6
+Previous build,active,1,Watchie,19,2026-12-19T10:43:56,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,20,2026-12-19T10:43:57,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,21,2026-12-19T10:43:58,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,22,2026-12-19T10:43:59,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,23,2026-12-19T10:44:00,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,24,2026-12-19T10:44:01,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,25,2026-12-19T10:44:02,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,26,2026-12-19T10:44:03,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,27,2026-12-19T10:44:04,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,28,2026-12-19T10:44:05,0.7,19.0,17,0.7
+Previous build,active,1,Watchie,29,2026-12-19T10:44:06,0.8,19.0,17,0.8
+Previous build,active,1,Watchie,30,2026-12-19T10:44:07,0.8,19.0,17,0.8
+Previous build,active,1,Stats,1,2026-12-19T10:43:37,1.3,40.0,13,1.3
+Previous build,active,1,Stats,2,2026-12-19T10:43:38,1.2,40.0,13,1.2
+Previous build,active,1,Stats,3,2026-12-19T10:43:39,1.4,40.0,13,1.4
+Previous build,active,1,Stats,4,2026-12-19T10:43:40,1.3,40.0,13,1.3
+Previous build,active,1,Stats,5,2026-12-19T10:43:41,1.8,40.0,13,1.8
+Previous build,active,1,Stats,6,2026-12-19T10:43:42,1.2,40.0,13,1.2
+Previous build,active,1,Stats,7,2026-12-19T10:43:43,1.1,40.0,13,1.1
+Previous build,active,1,Stats,8,2026-12-19T10:43:44,1.5,40.0,13,1.5
+Previous build,active,1,Stats,9,2026-12-19T10:43:45,2.4,40.0,13,2.4
+Previous build,active,1,Stats,10,2026-12-19T10:43:46,1.2,40.0,13,1.2
+Previous build,active,1,Stats,11,2026-12-19T10:43:47,1.2,40.0,13,1.2
+Previous build,active,1,Stats,12,2026-12-19T10:43:48,1.3,40.0,13,1.3
+Previous build,active,1,Stats,13,2026-12-19T10:43:49,1.1,40.0,13,1.1
+Previous build,active,1,Stats,14,2026-12-19T10:43:50,1.2,40.0,13,1.2
+Previous build,active,1,Stats,15,2026-12-19T10:43:51,1.2,40.0,13,1.2
+Previous build,active,1,Stats,16,2026-12-19T10:43:52,1.1,40.0,13,1.1
+Previous build,active,1,Stats,17,2026-12-19T10:43:53,1.6,40.0,13,1.6
+Previous build,active,1,Stats,18,2026-12-19T10:43:54,1.7,40.0,13,1.7
+Previous build,active,1,Stats,19,2026-12-19T10:43:56,1.1,40.0,13,1.1
+Previous build,active,1,Stats,20,2026-12-19T10:43:57,1.7,40.0,13,1.7
+Previous build,active,1,Stats,21,2026-12-19T10:43:58,1.2,40.0,13,1.2
+Previous build,active,1,Stats,22,2026-12-19T10:43:59,1.3,40.0,13,1.3
+Previous build,active,1,Stats,23,2026-12-19T10:44:00,1.2,40.0,13,1.2
+Previous build,active,1,Stats,24,2026-12-19T10:44:01,1.0,40.0,13,1.0
+Previous build,active,1,Stats,25,2026-12-19T10:44:02,1.1,40.0,13,1.1
+Previous build,active,1,Stats,26,2026-12-19T10:44:03,1.2,40.0,13,1.2
+Previous build,active,1,Stats,27,2026-12-19T10:44:04,1.3,40.0,13,1.3
+Previous build,active,1,Stats,28,2026-12-19T10:44:05,1.2,40.0,13,1.2
+Previous build,active,1,Stats,29,2026-12-19T10:44:06,2.4,40.0,13,2.4
+Previous build,active,1,Stats,30,2026-12-19T10:44:07,1.6,40.0,13,1.6
+Previous build,idle,1,Watchie,1,2026-12-19T10:43:03,2.3,18.0,2,2.3
+Previous build,idle,1,Watchie,2,2026-12-19T10:43:04,1.4,18.0,2,1.4
+Previous build,idle,1,Watchie,3,2026-12-19T10:43:05,1.2,19.0,3,1.2
+Previous build,idle,1,Watchie,4,2026-12-19T10:43:06,1.2,18.0,4,1.2
+Previous build,idle,1,Watchie,5,2026-12-19T10:43:07,1.0,19.0,4,1.0
+Previous build,idle,1,Watchie,6,2026-12-19T10:43:08,1.7,19.0,4,1.7
+Previous build,idle,1,Watchie,7,2026-12-19T10:43:09,2.3,18.0,5,2.4
+Previous build,idle,1,Watchie,8,2026-12-19T10:43:10,2.3,18.0,5,2.3
+Previous build,idle,1,Watchie,9,2026-12-19T10:43:12,2.1,19.0,5,2.1
+Previous build,idle,1,Watchie,10,2026-12-19T10:43:13,1.4,18.0,5,1.4
+Previous build,idle,1,Watchie,11,2026-12-19T10:43:14,2.0,18.0,5,2.0
+Previous build,idle,1,Watchie,12,2026-12-19T10:43:15,1.5,19.0,5,1.5
+Previous build,idle,1,Watchie,13,2026-12-19T10:43:16,2.3,18.0,6,2.4
+Previous build,idle,1,Watchie,14,2026-12-19T10:43:17,1.8,19.0,6,1.8
+Previous build,idle,1,Watchie,15,2026-12-19T10:43:18,0.9,19.0,7,1.0
+Previous build,idle,1,Watchie,16,2026-12-19T10:43:19,0.1,18.0,7,0.1
+Previous build,idle,1,Watchie,17,2026-12-19T10:43:20,2.7,19.0,7,2.7
+Previous build,idle,1,Watchie,18,2026-12-19T10:43:21,1.1,19.0,8,1.2
+Previous build,idle,1,Watchie,19,2026-12-19T10:43:22,2.4,19.0,9,2.5
+Previous build,idle,1,Watchie,20,2026-12-19T10:43:23,2.2,19.0,10,2.2
+Previous build,idle,1,Watchie,21,2026-12-19T10:43:24,2.3,19.0,12,2.4
+Previous build,idle,1,Watchie,22,2026-12-19T10:43:26,2.2,19.0,12,2.2
+Previous build,idle,1,Watchie,23,2026-12-19T10:43:27,1.7,19.0,12,1.7
+Previous build,idle,1,Watchie,24,2026-12-19T10:43:28,1.7,19.0,12,1.7
+Previous build,idle,1,Watchie,25,2026-12-19T10:43:29,1.7,19.0,12,1.7
+Previous build,idle,1,Watchie,26,2026-12-19T10:43:30,2.3,18.0,15,2.4
+Previous build,idle,1,Watchie,27,2026-12-19T10:43:31,2.3,18.0,16,2.3
+Previous build,idle,1,Watchie,28,2026-12-19T10:43:32,2.3,18.0,17,2.3
+Previous build,idle,1,Watchie,29,2026-12-19T10:43:33,2.3,18.0,17,2.3
+Previous build,idle,1,Watchie,30,2026-12-19T10:43:34,1.0,18.0,17,1.0
+Previous build,idle,1,Stats,1,2026-12-19T10:43:03,1.5,40.0,1,1.5
+Previous build,idle,1,Stats,2,2026-12-19T10:43:04,3.5,39.0,1,3.5
+Previous build,idle,1,Stats,3,2026-12-19T10:43:05,3.7,40.0,2,3.7
+Previous build,idle,1,Stats,4,2026-12-19T10:43:06,3.0,40.0,2,3.0
+Previous build,idle,1,Stats,5,2026-12-19T10:43:07,3.5,40.0,2,3.5
+Previous build,idle,1,Stats,6,2026-12-19T10:43:08,4.8,40.0,3,4.9
+Previous build,idle,1,Stats,7,2026-12-19T10:43:09,3.1,40.0,3,3.1
+Previous build,idle,1,Stats,8,2026-12-19T10:43:10,3.8,40.0,3,3.8
+Previous build,idle,1,Stats,9,2026-12-19T10:43:12,3.6,40.0,3,3.6
+Previous build,idle,1,Stats,10,2026-12-19T10:43:13,2.9,40.0,4,3.0
+Previous build,idle,1,Stats,11,2026-12-19T10:43:14,3.6,40.0,4,3.6
+Previous build,idle,1,Stats,12,2026-12-19T10:43:15,3.4,40.0,5,3.4
+Previous build,idle,1,Stats,13,2026-12-19T10:43:16,3.5,40.0,5,3.5
+Previous build,idle,1,Stats,14,2026-12-19T10:43:17,2.3,40.0,5,2.3
+Previous build,idle,1,Stats,15,2026-12-19T10:43:18,3.6,40.0,5,3.6
+Previous build,idle,1,Stats,16,2026-12-19T10:43:19,2.3,40.0,6,2.4
+Previous build,idle,1,Stats,17,2026-12-19T10:43:20,3.6,40.0,7,3.6
+Previous build,idle,1,Stats,18,2026-12-19T10:43:21,3.4,40.0,8,3.5
+Previous build,idle,1,Stats,19,2026-12-19T10:43:22,2.8,40.0,8,2.8
+Previous build,idle,1,Stats,20,2026-12-19T10:43:23,4.2,40.0,9,4.2
+Previous build,idle,1,Stats,21,2026-12-19T10:43:24,4.3,40.0,9,4.3
+Previous build,idle,1,Stats,22,2026-12-19T10:43:26,3.9,40.0,9,3.9
+Previous build,idle,1,Stats,23,2026-12-19T10:43:27,3.4,40.0,10,3.4
+Previous build,idle,1,Stats,24,2026-12-19T10:43:28,3.5,40.0,10,3.5
+Previous build,idle,1,Stats,25,2026-12-19T10:43:29,3.6,40.0,10,3.6
+Previous build,idle,1,Stats,26,2026-12-19T10:43:30,3.7,40.0,10,3.7
+Previous build,idle,1,Stats,27,2026-12-19T10:43:31,3.4,40.0,10,3.4
+Previous build,idle,1,Stats,28,2026-12-19T10:43:32,2.0,40.0,11,2.1
+Previous build,idle,1,Stats,29,2026-12-19T10:43:33,4.0,40.0,12,4.1
+Previous build,idle,1,Stats,30,2026-12-19T10:43:34,1.7,40.0,13,1.7
+Previous build,active,2,Watchie,1,2026-12-19T10:44:10,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,2,2026-12-19T10:44:11,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,3,2026-12-19T10:44:12,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,4,2026-12-19T10:44:13,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,5,2026-12-19T10:44:14,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,6,2026-12-19T10:44:15,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,7,2026-12-19T10:44:16,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,8,2026-12-19T10:44:17,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,9,2026-12-19T10:44:18,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,10,2026-12-19T10:44:19,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,11,2026-12-19T10:44:20,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,12,2026-12-19T10:44:21,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,13,2026-12-19T10:44:22,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,14,2026-12-19T10:44:23,0.8,19.0,17,0.8
+Previous build,active,2,Watchie,15,2026-12-19T10:44:24,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,16,2026-12-19T10:44:25,0.8,19.0,17,0.8
+Previous build,active,2,Watchie,17,2026-12-19T10:44:26,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,18,2026-12-19T10:44:27,0.8,19.0,17,0.8
+Previous build,active,2,Watchie,19,2026-12-19T10:44:28,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,20,2026-12-19T10:44:30,0.7,19.0,17,0.7
+Previous build,active,2,Watchie,21,2026-12-19T10:44:31,0.8,18.0,17,0.8
+Previous build,active,2,Watchie,22,2026-12-19T10:44:32,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,23,2026-12-19T10:44:33,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,24,2026-12-19T10:44:34,0.6,19.0,17,0.6
+Previous build,active,2,Watchie,25,2026-12-19T10:44:35,0.7,18.0,17,0.7
+Previous build,active,2,Watchie,26,2026-12-19T10:44:36,0.7,19.0,17,0.7
+Previous build,active,2,Watchie,27,2026-12-19T10:44:37,0.7,19.0,17,0.7
+Previous build,active,2,Watchie,28,2026-12-19T10:44:38,0.7,19.0,17,0.7
+Previous build,active,2,Watchie,29,2026-12-19T10:44:39,0.8,19.0,17,0.8
+Previous build,active,2,Watchie,30,2026-12-19T10:44:40,0.8,19.0,17,0.8
+Previous build,active,2,Stats,1,2026-12-19T10:44:10,1.2,40.0,13,1.2
+Previous build,active,2,Stats,2,2026-12-19T10:44:11,1.0,40.0,13,1.0
+Previous build,active,2,Stats,3,2026-12-19T10:44:12,1.1,40.0,13,1.1
+Previous build,active,2,Stats,4,2026-12-19T10:44:13,1.6,40.0,13,1.6
+Previous build,active,2,Stats,5,2026-12-19T10:44:14,1.4,40.0,13,1.4
+Previous build,active,2,Stats,6,2026-12-19T10:44:15,1.2,40.0,13,1.2
+Previous build,active,2,Stats,7,2026-12-19T10:44:16,1.2,40.0,13,1.2
+Previous build,active,2,Stats,8,2026-12-19T10:44:17,1.3,40.0,13,1.3
+Previous build,active,2,Stats,9,2026-12-19T10:44:18,1.4,40.0,13,1.4
+Previous build,active,2,Stats,10,2026-12-19T10:44:19,2.7,40.0,13,2.7
+Previous build,active,2,Stats,11,2026-12-19T10:44:20,1.3,40.0,13,1.3
+Previous build,active,2,Stats,12,2026-12-19T10:44:21,1.2,40.0,13,1.2
+Previous build,active,2,Stats,13,2026-12-19T10:44:22,1.2,40.0,13,1.2
+Previous build,active,2,Stats,14,2026-12-19T10:44:23,1.6,40.0,13,1.6
+Previous build,active,2,Stats,15,2026-12-19T10:44:24,1.3,40.0,13,1.3
+Previous build,active,2,Stats,16,2026-12-19T10:44:25,1.1,40.0,13,1.1
+Previous build,active,2,Stats,17,2026-12-19T10:44:26,1.2,40.0,13,1.2
+Previous build,active,2,Stats,18,2026-12-19T10:44:27,1.0,40.0,13,1.0
+Previous build,active,2,Stats,19,2026-12-19T10:44:28,1.9,40.0,13,1.9
+Previous build,active,2,Stats,20,2026-12-19T10:44:30,1.1,40.0,13,1.1
+Previous build,active,2,Stats,21,2026-12-19T10:44:31,1.2,40.0,13,1.2
+Previous build,active,2,Stats,22,2026-12-19T10:44:32,1.2,40.0,13,1.2
+Previous build,active,2,Stats,23,2026-12-19T10:44:33,1.1,40.0,13,1.1
+Previous build,active,2,Stats,24,2026-12-19T10:44:34,1.2,40.0,13,1.2
+Previous build,active,2,Stats,25,2026-12-19T10:44:35,1.2,40.0,13,1.2
+Previous build,active,2,Stats,26,2026-12-19T10:44:36,1.2,40.0,13,1.2
+Previous build,active,2,Stats,27,2026-12-19T10:44:37,1.2,40.0,13,1.2
+Previous build,active,2,Stats,28,2026-12-19T10:44:38,1.4,40.0,13,1.4
+Previous build,active,2,Stats,29,2026-12-19T10:44:39,1.6,40.0,13,1.6
+Previous build,active,2,Stats,30,2026-12-19T10:44:40,2.6,40.0,13,2.6
+Previous build,idle,2,Watchie,1,2026-12-19T10:44:43,0.9,18.0,18,0.9
+Previous build,idle,2,Watchie,2,2026-12-19T10:44:44,1.5,18.0,18,1.5
+Previous build,idle,2,Watchie,3,2026-12-19T10:44:45,1.2,19.0,19,1.2
+Previous build,idle,2,Watchie,4,2026-12-19T10:44:46,1.5,18.0,19,1.5
+Previous build,idle,2,Watchie,5,2026-12-19T10:44:47,1.1,19.0,19,1.1
+Previous build,idle,2,Watchie,6,2026-12-19T10:44:48,0.9,18.0,19,0.9
+Previous build,idle,2,Watchie,7,2026-12-19T10:44:49,1.2,18.0,19,1.2
+Previous build,idle,2,Watchie,8,2026-12-19T10:44:50,1.6,19.0,19,1.6
+Previous build,idle,2,Watchie,9,2026-12-19T10:44:51,0.9,19.0,19,0.9
+Previous build,idle,2,Watchie,10,2026-12-19T10:44:52,1.7,18.0,22,1.9
+Previous build,idle,2,Watchie,11,2026-12-19T10:44:53,1.3,19.0,22,1.3
+Previous build,idle,2,Watchie,12,2026-12-19T10:44:55,1.8,19.0,22,1.8
+Previous build,idle,2,Watchie,13,2026-12-19T10:44:56,1.9,19.0,22,1.9
+Previous build,idle,2,Watchie,14,2026-12-19T10:44:57,1.2,19.0,23,1.2
+Previous build,idle,2,Watchie,15,2026-12-19T10:44:58,2.6,18.0,23,2.6
+Previous build,idle,2,Watchie,16,2026-12-19T10:44:59,2.0,18.0,24,2.0
+Previous build,idle,2,Watchie,17,2026-12-19T10:45:00,2.2,18.0,24,2.2
+Previous build,idle,2,Watchie,18,2026-12-19T10:45:01,1.9,19.0,24,1.9
+Previous build,idle,2,Watchie,19,2026-12-19T10:45:02,2.1,18.0,24,2.1
+Previous build,idle,2,Watchie,20,2026-12-19T10:45:03,1.9,18.0,24,1.9
+Previous build,idle,2,Watchie,21,2026-12-19T10:45:04,1.6,19.0,25,1.6
+Previous build,idle,2,Watchie,22,2026-12-19T10:45:05,2.2,18.0,26,2.2
+Previous build,idle,2,Watchie,23,2026-12-19T10:45:06,2.4,18.0,27,2.4
+Previous build,idle,2,Watchie,24,2026-12-19T10:45:08,2.0,18.0,27,2.0
+Previous build,idle,2,Watchie,25,2026-12-19T10:45:09,1.6,18.0,27,1.6
+Previous build,idle,2,Watchie,26,2026-12-19T10:45:10,2.2,18.0,28,2.3
+Previous build,idle,2,Watchie,27,2026-12-19T10:45:11,2.0,19.0,28,2.0
+Previous build,idle,2,Watchie,28,2026-12-19T10:45:12,2.2,18.0,28,2.2
+Previous build,idle,2,Watchie,29,2026-12-19T10:45:13,2.3,18.0,29,2.3
+Previous build,idle,2,Watchie,30,2026-12-19T10:45:14,1.5,18.0,29,1.5
+Previous build,idle,2,Stats,1,2026-12-19T10:44:43,3.4,40.0,13,3.4
+Previous build,idle,2,Stats,2,2026-12-19T10:44:44,3.4,40.0,13,3.4
+Previous build,idle,2,Stats,3,2026-12-19T10:44:45,3.9,40.0,14,4.0
+Previous build,idle,2,Stats,4,2026-12-19T10:44:46,1.8,40.0,15,1.9
+Previous build,idle,2,Stats,5,2026-12-19T10:44:47,1.9,40.0,15,1.9
+Previous build,idle,2,Stats,6,2026-12-19T10:44:48,5.1,40.0,16,5.1
+Previous build,idle,2,Stats,7,2026-12-19T10:44:49,3.5,40.0,17,3.6
+Previous build,idle,2,Stats,8,2026-12-19T10:44:50,3.4,40.0,17,3.4
+Previous build,idle,2,Stats,9,2026-12-19T10:44:51,3.3,40.0,17,3.3
+Previous build,idle,2,Stats,10,2026-12-19T10:44:52,3.1,40.0,17,3.1
+Previous build,idle,2,Stats,11,2026-12-19T10:44:53,1.9,40.0,17,1.9
+Previous build,idle,2,Stats,12,2026-12-19T10:44:55,3.6,40.0,17,3.6
+Previous build,idle,2,Stats,13,2026-12-19T10:44:56,4.7,40.0,17,4.7
+Previous build,idle,2,Stats,14,2026-12-19T10:44:57,3.9,40.0,17,3.9
+Previous build,idle,2,Stats,15,2026-12-19T10:44:58,3.3,40.0,17,3.3
+Previous build,idle,2,Stats,16,2026-12-19T10:44:59,3.8,40.0,18,3.9
+Previous build,idle,2,Stats,17,2026-12-19T10:45:00,2.4,40.0,18,2.4
+Previous build,idle,2,Stats,18,2026-12-19T10:45:01,4.0,40.0,18,4.0
+Previous build,idle,2,Stats,19,2026-12-19T10:45:02,3.3,40.0,18,3.3
+Previous build,idle,2,Stats,20,2026-12-19T10:45:03,3.3,40.0,18,3.3
+Previous build,idle,2,Stats,21,2026-12-19T10:45:04,3.4,40.0,18,3.4
+Previous build,idle,2,Stats,22,2026-12-19T10:45:05,3.4,40.0,18,3.4
+Previous build,idle,2,Stats,23,2026-12-19T10:45:06,3.7,40.0,18,3.7
+Previous build,idle,2,Stats,24,2026-12-19T10:45:08,3.3,40.0,18,3.3
+Previous build,idle,2,Stats,25,2026-12-19T10:45:09,4.0,40.0,19,4.0
+Previous build,idle,2,Stats,26,2026-12-19T10:45:10,3.8,40.0,20,3.8
+Previous build,idle,2,Stats,27,2026-12-19T10:45:11,3.3,40.0,21,3.3
+Previous build,idle,2,Stats,28,2026-12-19T10:45:12,3.6,40.0,22,3.7
+Previous build,idle,2,Stats,29,2026-12-19T10:45:13,2.4,40.0,23,2.4
+Previous build,idle,2,Stats,30,2026-12-19T10:45:14,4.4,40.0,23,4.4
+Previous build,active,3,Watchie,1,2026-12-19T10:45:50,0.8,18.0,42,0.8
+Previous build,active,3,Watchie,2,2026-12-19T10:45:52,0.6,19.0,42,0.6
+Previous build,active,3,Watchie,3,2026-12-19T10:45:53,0.7,18.0,42,0.7
+Previous build,active,3,Watchie,4,2026-12-19T10:45:54,0.8,19.0,42,0.8
+Previous build,active,3,Watchie,5,2026-12-19T10:45:55,0.8,18.0,42,0.8
+Previous build,active,3,Watchie,6,2026-12-19T10:45:56,0.7,18.0,42,0.7
+Previous build,active,3,Watchie,7,2026-12-19T10:45:57,0.7,18.0,42,0.7
+Previous build,active,3,Watchie,8,2026-12-19T10:45:58,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,9,2026-12-19T10:45:59,0.6,18.0,42,0.6
+Previous build,active,3,Watchie,10,2026-12-19T10:46:00,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,11,2026-12-19T10:46:01,0.8,18.0,42,0.8
+Previous build,active,3,Watchie,12,2026-12-19T10:46:02,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,13,2026-12-19T10:46:03,0.6,18.0,42,0.6
+Previous build,active,3,Watchie,14,2026-12-19T10:46:04,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,15,2026-12-19T10:46:05,0.8,18.0,42,0.8
+Previous build,active,3,Watchie,16,2026-12-19T10:46:06,0.6,18.0,42,0.6
+Previous build,active,3,Watchie,17,2026-12-19T10:46:07,0.7,18.0,42,0.7
+Previous build,active,3,Watchie,18,2026-12-19T10:46:08,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,19,2026-12-19T10:46:09,0.8,18.0,42,0.8
+Previous build,active,3,Watchie,20,2026-12-19T10:46:10,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,21,2026-12-19T10:46:11,0.7,18.0,42,0.7
+Previous build,active,3,Watchie,22,2026-12-19T10:46:12,0.6,18.0,42,0.6
+Previous build,active,3,Watchie,23,2026-12-19T10:46:14,0.8,19.0,42,0.8
+Previous build,active,3,Watchie,24,2026-12-19T10:46:15,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,25,2026-12-19T10:46:16,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,26,2026-12-19T10:46:17,0.8,19.0,42,0.8
+Previous build,active,3,Watchie,27,2026-12-19T10:46:18,0.7,18.0,42,0.7
+Previous build,active,3,Watchie,28,2026-12-19T10:46:19,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,29,2026-12-19T10:46:20,0.7,19.0,42,0.7
+Previous build,active,3,Watchie,30,2026-12-19T10:46:21,0.7,18.0,42,0.7
+Previous build,active,3,Stats,1,2026-12-19T10:45:50,1.2,40.0,29,1.2
+Previous build,active,3,Stats,2,2026-12-19T10:45:52,1.0,40.0,29,1.0
+Previous build,active,3,Stats,3,2026-12-19T10:45:53,1.2,40.0,29,1.2
+Previous build,active,3,Stats,4,2026-12-19T10:45:54,2.1,40.0,29,2.1
+Previous build,active,3,Stats,5,2026-12-19T10:45:55,1.2,40.0,29,1.2
+Previous build,active,3,Stats,6,2026-12-19T10:45:56,1.2,40.0,29,1.2
+Previous build,active,3,Stats,7,2026-12-19T10:45:57,1.7,40.0,29,1.7
+Previous build,active,3,Stats,8,2026-12-19T10:45:58,1.2,40.0,29,1.2
+Previous build,active,3,Stats,9,2026-12-19T10:45:59,1.2,40.0,29,1.2
+Previous build,active,3,Stats,10,2026-12-19T10:46:00,1.2,40.0,29,1.2
+Previous build,active,3,Stats,11,2026-12-19T10:46:01,1.3,40.0,29,1.3
+Previous build,active,3,Stats,12,2026-12-19T10:46:02,2.6,40.0,29,2.6
+Previous build,active,3,Stats,13,2026-12-19T10:46:03,1.3,40.0,29,1.3
+Previous build,active,3,Stats,14,2026-12-19T10:46:04,1.8,40.0,29,1.8
+Previous build,active,3,Stats,15,2026-12-19T10:46:05,1.3,40.0,29,1.3
+Previous build,active,3,Stats,16,2026-12-19T10:46:06,1.1,40.0,29,1.1
+Previous build,active,3,Stats,17,2026-12-19T10:46:07,1.2,40.0,29,1.2
+Previous build,active,3,Stats,18,2026-12-19T10:46:08,1.6,40.0,29,1.6
+Previous build,active,3,Stats,19,2026-12-19T10:46:09,1.1,40.0,29,1.1
+Previous build,active,3,Stats,20,2026-12-19T10:46:10,1.2,40.0,29,1.2
+Previous build,active,3,Stats,21,2026-12-19T10:46:11,1.1,40.0,29,1.1
+Previous build,active,3,Stats,22,2026-12-19T10:46:12,1.1,40.0,29,1.1
+Previous build,active,3,Stats,23,2026-12-19T10:46:14,1.3,40.0,29,1.3
+Previous build,active,3,Stats,24,2026-12-19T10:46:15,1.2,40.0,29,1.2
+Previous build,active,3,Stats,25,2026-12-19T10:46:16,1.2,40.0,29,1.2
+Previous build,active,3,Stats,26,2026-12-19T10:46:17,1.2,40.0,29,1.2
+Previous build,active,3,Stats,27,2026-12-19T10:46:18,1.1,40.0,29,1.1
+Previous build,active,3,Stats,28,2026-12-19T10:46:19,1.4,40.0,29,1.4
+Previous build,active,3,Stats,29,2026-12-19T10:46:20,1.2,40.0,29,1.2
+Previous build,active,3,Stats,30,2026-12-19T10:46:21,1.7,40.0,29,1.7
+Previous build,idle,3,Watchie,1,2026-12-19T10:45:17,1.9,18.0,30,1.9
+Previous build,idle,3,Watchie,2,2026-12-19T10:45:18,1.9,18.0,30,1.9
+Previous build,idle,3,Watchie,3,2026-12-19T10:45:19,2.2,18.0,30,2.2
+Previous build,idle,3,Watchie,4,2026-12-19T10:45:20,1.5,19.0,30,1.5
+Previous build,idle,3,Watchie,5,2026-12-19T10:45:21,1.1,18.0,32,1.2
+Previous build,idle,3,Watchie,6,2026-12-19T10:45:22,1.8,19.0,32,1.8
+Previous build,idle,3,Watchie,7,2026-12-19T10:45:23,1.8,18.0,34,1.9
+Previous build,idle,3,Watchie,8,2026-12-19T10:45:24,1.7,19.0,34,1.7
+Previous build,idle,3,Watchie,9,2026-12-19T10:45:25,1.1,18.0,35,1.2
+Previous build,idle,3,Watchie,10,2026-12-19T10:45:26,1.0,18.0,36,1.1
+Previous build,idle,3,Watchie,11,2026-12-19T10:45:27,1.6,19.0,36,1.6
+Previous build,idle,3,Watchie,12,2026-12-19T10:45:29,0.9,19.0,36,0.9
+Previous build,idle,3,Watchie,13,2026-12-19T10:45:30,1.7,19.0,36,1.7
+Previous build,idle,3,Watchie,14,2026-12-19T10:45:31,1.0,18.0,37,1.1
+Previous build,idle,3,Watchie,15,2026-12-19T10:45:32,1.7,18.0,37,1.7
+Previous build,idle,3,Watchie,16,2026-12-19T10:45:33,0.9,19.0,37,0.9
+Previous build,idle,3,Watchie,17,2026-12-19T10:45:34,0.1,18.0,37,0.1
+Previous build,idle,3,Watchie,18,2026-12-19T10:45:35,2.4,19.0,37,2.4
+Previous build,idle,3,Watchie,19,2026-12-19T10:45:36,0.9,18.0,38,0.9
+Previous build,idle,3,Watchie,20,2026-12-19T10:45:37,1.1,19.0,38,1.1
+Previous build,idle,3,Watchie,21,2026-12-19T10:45:38,1.3,18.0,38,1.3
+Previous build,idle,3,Watchie,22,2026-12-19T10:45:39,1.3,19.0,39,1.4
+Previous build,idle,3,Watchie,23,2026-12-19T10:45:40,1.9,18.0,39,1.9
+Previous build,idle,3,Watchie,24,2026-12-19T10:45:41,2.3,18.0,39,2.3
+Previous build,idle,3,Watchie,25,2026-12-19T10:45:43,1.7,19.0,39,1.7
+Previous build,idle,3,Watchie,26,2026-12-19T10:45:44,2.4,18.0,39,2.4
+Previous build,idle,3,Watchie,27,2026-12-19T10:45:45,2.0,18.0,40,2.0
+Previous build,idle,3,Watchie,28,2026-12-19T10:45:46,2.3,18.0,41,2.3
+Previous build,idle,3,Watchie,29,2026-12-19T10:45:47,2.1,19.0,42,2.1
+Previous build,idle,3,Watchie,30,2026-12-19T10:45:48,2.0,18.0,42,2.0
+Previous build,idle,3,Stats,1,2026-12-19T10:45:17,4.4,40.0,24,4.5
+Previous build,idle,3,Stats,2,2026-12-19T10:45:18,3.4,40.0,24,3.4
+Previous build,idle,3,Stats,3,2026-12-19T10:45:19,3.5,40.0,24,3.5
+Previous build,idle,3,Stats,4,2026-12-19T10:45:20,2.5,40.0,24,2.5
+Previous build,idle,3,Stats,5,2026-12-19T10:45:21,1.9,40.0,24,1.9
+Previous build,idle,3,Stats,6,2026-12-19T10:45:22,4.5,40.0,24,4.5
+Previous build,idle,3,Stats,7,2026-12-19T10:45:23,3.5,40.0,25,3.5
+Previous build,idle,3,Stats,8,2026-12-19T10:45:24,2.7,40.0,26,2.8
+Previous build,idle,3,Stats,9,2026-12-19T10:45:25,3.3,40.0,26,3.3
+Previous build,idle,3,Stats,10,2026-12-19T10:45:26,3.1,40.0,26,3.1
+Previous build,idle,3,Stats,11,2026-12-19T10:45:27,2.0,40.0,27,2.0
+Previous build,idle,3,Stats,12,2026-12-19T10:45:29,2.4,40.0,27,2.4
+Previous build,idle,3,Stats,13,2026-12-19T10:45:30,3.6,40.0,27,3.6
+Previous build,idle,3,Stats,14,2026-12-19T10:45:31,3.5,40.0,27,3.5
+Previous build,idle,3,Stats,15,2026-12-19T10:45:32,3.8,40.0,27,3.8
+Previous build,idle,3,Stats,16,2026-12-19T10:45:33,4.3,40.0,27,4.3
+Previous build,idle,3,Stats,17,2026-12-19T10:45:34,2.3,40.0,27,2.3
+Previous build,idle,3,Stats,18,2026-12-19T10:45:35,2.8,40.0,27,2.8
+Previous build,idle,3,Stats,19,2026-12-19T10:45:36,3.5,40.0,28,3.6
+Previous build,idle,3,Stats,20,2026-12-19T10:45:37,3.4,40.0,28,3.4
+Previous build,idle,3,Stats,21,2026-12-19T10:45:38,3.8,40.0,28,3.8
+Previous build,idle,3,Stats,22,2026-12-19T10:45:39,3.4,40.0,28,3.4
+Previous build,idle,3,Stats,23,2026-12-19T10:45:40,3.7,40.0,29,3.7
+Previous build,idle,3,Stats,24,2026-12-19T10:45:41,3.5,40.0,29,3.5
+Previous build,idle,3,Stats,25,2026-12-19T10:45:43,3.2,40.0,29,3.2
+Previous build,idle,3,Stats,26,2026-12-19T10:45:44,4.0,40.0,29,4.0
+Previous build,idle,3,Stats,27,2026-12-19T10:45:45,3.7,40.0,29,3.7
+Previous build,idle,3,Stats,28,2026-12-19T10:45:46,3.3,40.0,29,3.3
+Previous build,idle,3,Stats,29,2026-12-19T10:45:47,3.8,40.0,29,3.8
+Previous build,idle,3,Stats,30,2026-12-19T10:45:48,1.6,40.0,29,1.6
