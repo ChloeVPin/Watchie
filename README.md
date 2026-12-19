@@ -13,9 +13,11 @@ Track CPU, memory and disk activity in your Mac’s menu bar.
 
 **[Download Watchie for Mac](https://github.com/ChloeVPin/Watchie/releases/latest/download/Watchie.dmg)** · [Release notes](https://github.com/ChloeVPin/Watchie/releases/latest)
 
-One DMG for Apple silicon and Intel Macs running macOS 14 or later. Open it and drag Watchie into Applications.
+One DMG for Apple silicon and Intel Macs running macOS 14 or later. Open the DMG, drag Watchie into Applications, then open it from there.
 
-Watchie is ad hoc signed and hasn’t been notarized by Apple. macOS may block the first launch.
+**If macOS can’t verify Watchie** on first launch, it’s because the app is ad hoc signed and hasn’t been notarized by Apple. If you trust the download, go to **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** next to Watchie, then confirm with **Open**.
+
+If macOS says the app is damaged or will harm your Mac, stop and [check Apple’s guidance](https://support.apple.com/en-us/102445).
 
 Click **CPU** to see the busiest processes, or pin live readings in **Settings → Menu Bar**.
 
