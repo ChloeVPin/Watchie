@@ -1,0 +1,118 @@
+import Foundation
+
+@main struct Checks {
+  static func main() async throws {
+    precondition(Hardware.decode("fpe2", [0x1f, 0x40]) == 2000)
+    precondition(Hardware.decode("fpe2", [0, 0]) == 0)
+    precondition(Hardware.decode("sp78", [40, 128]) == 40.5)
+    precondition(Hardware.decode("flt ", [0, 0, 0, 0x42]) == 32)
+    precondition(Hardware.decode("flt ", [0, 0, 0xc0, 0x7f]) == nil)
+    precondition(Hardware.decode("ui8 ", [2]) == 2)
+    precondition(Hardware.decode("fpe2", [0]) == nil)
+    let fans = Hardware.fanValues { ["FNum": 4, "F0Ac": 0, "F1Ac": 2350, "F2Ac": -1][$0] }
+    precondition(fans.map { $0.value } == [0, 2350] && fans.last?.name == "Fan 2")
+    precondition(Hardware.fanValues { _ in nil }.isEmpty)
+    var meter = DiskMeter()
+    precondition(meter.measure(["a": Pair(a: 10, b: 20)], at: 1).value == nil)
+    let speed = meter.measure(["a": Pair(a: 110, b: 220)], at: 3)
+    precondition(speed.value == 150 && speed.breakdown.map { $0.value } == [50, 100])
+    precondition(meter.measure(["a": Pair(a: 1, b: 1)], at: 4).value == nil)
+    precondition(meter.measure(["b": Pair(a: 10, b: 20)], at: 5).value == nil)
+    let original = Pair(a: 100, b: 70)
+    precondition(Pair(a: 125, b: 145).usage(from: original) == 25)
+    precondition(
+      original.usage(from: original) == nil && original.change(from: Pair(a: 101, b: 1)) == nil)
+    precondition(Reading(.nan, "").value == nil && Reading(-1, "").value == nil)
+    precondition(
+      Preferences.interval(0) == 2
+        && Preferences.enabled("GPU,old").count == Metric.allCases.count - 1)
+    precondition(
+      Preferences.enabled(Metric.allCases.map(\.rawValue).joined(separator: ",")).count == 1)
+    precondition(bytes(-1) == "—" && Metric.network.display(1000).hasSuffix("/s"))
+    var history = History()
+    for i in 0..<90 { history.append(Reading(5, ""), at: Double(i)) }
+    precondition(history.points.count == 60 && history.points.first?.time == 30)
+    history.append(Reading(), at: 90)
+    precondition(history.points.isEmpty)
+    let large: [String: Pair] = ["en0": Pair(a: 9_000_000_000, b: 8_000_000_000)]
+    precondition(large.transfer(from: ["en0": original])?.0 == 8_999_999_900)
+    let interfaces = ["en0": original, "en1": original]
+    precondition(interfaces.transfer(from: ["en0": original]) == nil)
+    precondition(
+      interfaces.transfer(from: ["en0": Pair(a: 105, b: 70), "en1": Pair(a: 1, b: 1)]) == nil)
+    precondition(interfaces.transfer(from: ["en0": Pair(a: 50, b: 20), "en1": original])?.0 == 50)
+    precondition(Preferences.label("RAM", hidden: "") == "Memory")
+    precondition(Preferences.label("Disk", hidden: "Storage") == "")
+    precondition(!Preferences.enabled("RAM").contains(.memory))
+    history.append(Reading(20, ""), at: 30)
+    history.append(Reading(10, ""), at: 29)
+    precondition(history.points.count == 1)
+    for invalid in [[], ["CPU"], ["GPU", "GPU"], ["Other", "CPU"], ["CPU", "Memory", "GPU"]] {
+      precondition(FeaturedMetrics(saved: invalid).ordered == [.cpu, .memory])
+    }
+    var count = 0
+    for left in Metric.allCases {
+      for right in Metric.allCases where right != left {
+        var pair = FeaturedMetrics()
+        pair[.left] = left
+        pair[.right] = right
+        precondition(pair.ordered == [left, right])
+        precondition(FeaturedMetrics(saved: pair.ordered.map(\.rawValue)) == pair)
+        pair[.left] = right
+        precondition(pair.ordered == [right, left])
+        pair[.right] = right
+        precondition(pair.ordered == [left, right])
+        count += 1
+      }
+    }
+    print("Featured pairs", count)
+    precondition(Preferences.menu(nil, legacy: "RAM", hidden: "") == [.memory])
+    precondition(Preferences.menu("", legacy: "CPU", hidden: "").isEmpty)
+    precondition(
+      Preferences.menu("Disk,GPU,GPU,unknown,Network", legacy: nil, hidden: "GPU") == [
+        .disk, .network,
+      ])
+    for mask in 0..<(1 << Metric.allCases.count) {
+      let metrics = Metric.allCases.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(
+        \.element)
+      let saved = metrics.map(\.rawValue).joined(separator: ",")
+      precondition(Preferences.menu(saved, legacy: "CPU", hidden: "") == metrics)
+      let missing = MenuReadings(metrics: metrics, sample: Sample())
+      precondition(missing.title.filter { $0 == "—" }.count == metrics.count)
+      precondition(missing.title.contains("\n") == (metrics.count > 3))
+    }
+    let stale = MenuReadings(
+      metrics: [.cpu], sample: Sample(readings: [.cpu: Reading(60)]), stale: true)
+    precondition(stale.title == "—" && stale.description.contains("Stale"))
+    print("Menu combinations", 1 << Metric.allCases.count)
+    let collector = Collector()
+    let first = await collector.sample(Metric.allCases, detail: .cpu)
+    for m in [Metric.cpu, .io, .network] {
+      if first.readings[m]?.isPending == true { precondition(first.readings[m]?.value == nil) }
+    }
+    precondition(first.readings[.cpu]?.isPending == true)
+    precondition(!Reading(nil, "Fanless Mac").isPending)
+    precondition(!Reading(0).isPending && !Reading().isPending)
+    precondition(first.readings[.cpu]?.value == nil)
+    try await Task.sleep(for: .seconds(1))
+    let live = await collector.sample(Metric.allCases, detail: .cpu)
+    for metric in Metric.allCases {
+      let r = live.readings[metric] ?? Reading()
+      print(metric.rawValue, r.value.map(metric.display) ?? r.note)
+    }
+    print("Live probes", live.readings[.temperature]?.breakdown ?? [])
+    if Hardware.fanless {
+      precondition(
+        live.readings[.fans]?.note == "Fanless Mac" && live.readings[.fans]?.value == nil)
+    }
+    precondition(!live.processes.isEmpty && live.processes.count <= 5)
+    precondition(live.processes.map(\.value) == live.processes.map(\.value).sorted(by: >))
+    let memory = await collector.sample([.memory], detail: .memory)
+    precondition(!memory.processes.isEmpty && memory.processes.allSatisfy { $0.value >= 0 })
+    precondition(live.readings[.cpu]?.value != nil && live.readings[.memory]?.value != nil)
+    await collector.reset()
+    let wake = await collector.sample([.cpu, .network], detail: nil)
+    precondition(wake.readings[.cpu]?.value == nil && wake.readings[.network]?.value == nil)
+    print("Checks passed")
+  }
+}
