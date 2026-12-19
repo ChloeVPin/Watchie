@@ -1,16 +1,26 @@
 # Build and validation
 
-The local build targets macOS 27 for the installed SDK and native control styles. Swift 6, Apple frameworks only. No third-party code or runtime dependencies.
+Watchie targets macOS 14 Sonoma or later on Apple silicon and Intel. It uses Swift 6 and Apple frameworks. The release was built with Xcode 27.3 and the macOS 27.3 SDK.
+
+Open `Watchie.xcodeproj` in Xcode and press Command-R, or build both architectures from the project root.
 
 ```sh
-xcodebuild -project Watchie.xcodeproj -scheme Watchie -derivedDataPath work/Build -configuration Release build
+xcodebuild -project Watchie.xcodeproj -scheme Watchie -derivedDataPath work/Build -configuration Release -destination 'generic/platform=macOS' ONLY_ACTIVE_ARCH=NO ARCHS='arm64 x86_64' build
 ```
 
 ```sh
 open work/Build/Build/Products/Release/Watchie.app
 ```
 
-The local build uses ad hoc signing with the hardened runtime enabled. It has not been notarized or tested for external distribution. Gatekeeper can block downloaded copies. Build locally and respect system warnings. Login registration uses SMAppService and can require system approval.
+The release uses ad hoc signing with the hardened runtime enabled. It has no Developer ID signature or Apple notarization. Gatekeeper may block downloads. Respect system warnings or build from source. Login registration uses SMAppService and can require system approval.
+
+The [release](https://github.com/ChloeVPin/Watchie/releases/latest) includes a SHA-256 checksum. With both files in the same directory, check the download with the following command.
+
+```sh
+shasum -a 256 -c Watchie.dmg.sha256
+```
+
+The v0.1.0 DMG was mounted read-only and the copied app launched in both native ARM64 and translated x86_64 modes on an M2. The forced Rosetta run reported lower memory usage and only a battery temperature. Use the native slice on Apple silicon. Physical Intel Macs and macOS 14 were not available for testing.
 
 ## Data
 
