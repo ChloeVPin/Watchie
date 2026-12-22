@@ -14,6 +14,12 @@ open work/Build/Build/Products/Release/Watchie.app
 
 The release uses ad hoc signing with the hardened runtime enabled. It has no Developer ID signature or Apple notarization. Gatekeeper may block downloads. Respect system warnings or build from source. Login registration uses SMAppService and can require system approval.
 
+To make the DMG and its checksum in `work`, run the script below. It stops if the app carries the debugging entitlement, lacks the hardened runtime or is not universal.
+
+```sh
+bash Scripts/dmg.sh
+```
+
 The [release](https://github.com/ChloeVPin/Watchie/releases/latest) includes a SHA-256 checksum. With both files in the same directory, check the download with the following command.
 
 ```sh
