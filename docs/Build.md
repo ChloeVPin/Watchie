@@ -36,7 +36,7 @@ Collector runs in an actor. Monitor owns a single cancellable sampling loop. Pan
 | --- | --- |
 | CPU | Mach host tick deltas across cores. The first reading needs two samples. |
 | Memory | Active, wired and compressed pages from Mach VM statistics. An estimate that can differ from Activity Monitor. |
-| Processes | libproc task times and resident bytes. Unreadable tasks are skipped. Resident pages can be shared. |
+| Processes | libproc task times and resident bytes. macOS refuses system processes, so they are not listed. Resident pages can be shared. |
 | Storage | Data volume capacity and free bytes, including the effects of snapshots. |
 | Network | Running en interfaces via the Darwin NET_RT_IFLIST2 routing table. Read 64-bit counters and restart the baseline after interface changes or counter resets. |
 | Battery | IOKit internal power source. Desktops may have none. |

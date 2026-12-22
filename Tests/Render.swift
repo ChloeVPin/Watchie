@@ -27,6 +27,7 @@ struct Fixture: Sampling {
     sample.processes = (1...5).map {
       ProcessRow(pid: Int32($0), name: "Example \($0)", value: Double(50 / $0))
     }
+    sample.restricted = true
     return sample
   }
 }
@@ -87,6 +88,7 @@ struct Fixture: Sampling {
     try await Task.sleep(for: .milliseconds(2300))
     precondition(!session.active)
     print("Alert and power checks passed")
+    try await processRows()
     model.hidden = ""
     model.restoreFeatured()
     model.feature(.network, on: .left)
@@ -343,5 +345,21 @@ struct Fixture: Sampling {
       precondition(opaque != transparent)
     }
     model.transparency = saved
+  }
+  @MainActor static func processRows() async throws {
+    let model = Monitor()
+    let rate = model.rate
+    model.rate = 10
+    model.visible = true
+    let start = ContinuousClock.now
+    model.selection = .cpu
+    while model.latest.processes.isEmpty && start.duration(to: .now) < .seconds(3) {
+      try await Task.sleep(for: .milliseconds(10))
+    }
+    let elapsed = start.duration(to: .now)
+    print("Process rows at a 10 s refresh", elapsed)
+    precondition(elapsed < .seconds(1) && model.latest.restricted)
+    model.rate = rate
+    model.pause()
   }
 }

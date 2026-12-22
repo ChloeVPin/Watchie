@@ -90,6 +90,7 @@ actor Collector: Sampling {
     if detail == .cpu || detail == .memory {
       let warming = detail == .cpu && times.isEmpty
       result.processes = processes(cpu: detail == .cpu, now: now)
+      result.restricted = processDenied
       if result.processes.isEmpty && (!warming || times.isEmpty) {
         result.processState =
           processDenied ? "Permission denied for process readings" : "No readable processes"

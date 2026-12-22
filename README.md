@@ -19,7 +19,7 @@ One DMG for Apple silicon and Intel Macs running macOS 14 or later. Open the DMG
 
 If macOS says the app is damaged or will harm your Mac, stop and [check Apple’s guidance](https://support.apple.com/en-us/102445).
 
-Click **CPU** to see the busiest processes, or pin live readings in **Settings → Menu Bar**.
+Click **CPU** to see the busiest of your own processes, or pin live readings in **Settings → Menu Bar**. macOS doesn’t let Watchie read system processes.
 
 ### Performance
 

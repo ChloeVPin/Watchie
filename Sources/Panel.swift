@@ -423,6 +423,11 @@ struct Panel: View {
             }.accessibilityElement(children: .combine)
           }
         }
+        if model.latest.detail == m, model.latest.restricted {
+          Text("System processes are not listed. macOS does not let Watchie read them.")
+            .font(.caption).foregroundStyle(.primary.opacity(0.76))
+            .fixedSize(horizontal: false, vertical: true)
+        }
       }
       Text(m.definition).font(.callout).foregroundStyle(.primary.opacity(0.76)).fixedSize(
         horizontal: false, vertical: true)

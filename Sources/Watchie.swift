@@ -161,6 +161,10 @@ import SwiftUI
         }
         stale = false
         changed()
+        if result.warming {
+          try? await Task.sleep(for: .milliseconds(600))
+          continue
+        }
         // A late coalesced timer must not permanently shift the sampling cadence.
         deadline += .seconds(delay)
         if deadline <= .now { deadline = .now + .seconds(delay) }

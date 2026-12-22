@@ -138,7 +138,11 @@ struct Sample {
   var readings: [Metric: Reading] = [:]
   var processes: [ProcessRow] = []
   var processState: String?
+  // macOS refused at least one process, as it does for everything the system runs.
+  var restricted = false
   var detail: Metric?
+  // Process CPU needs two counts, so the first sample has no rows yet.
+  var warming: Bool { detail == .cpu && processes.isEmpty && processState == nil }
 }
 struct FeaturedMetrics: Equatable {
   enum Side: String, CaseIterable {
