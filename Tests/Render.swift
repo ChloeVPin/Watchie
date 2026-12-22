@@ -31,6 +31,15 @@ struct Fixture: Sampling {
     return sample
   }
 }
+actor Recorder: Sampling {
+  private(set) var requests: [[Metric]] = []
+  func clear() { requests = [] }
+  func reset() async {}
+  func sample(_ metrics: [Metric], detail: Metric?) async -> Sample {
+    requests.append(metrics)
+    return await Fixture().sample(metrics, detail: detail)
+  }
+}
 @main struct Render {
   @MainActor static func main() {
     let app = NSApplication.shared
@@ -88,6 +97,7 @@ struct Fixture: Sampling {
     try await Task.sleep(for: .milliseconds(2300))
     precondition(!session.active)
     print("Alert and power checks passed")
+    try await darkDisplay()
     try await processRows()
     model.hidden = ""
     model.restoreFeatured()
@@ -371,6 +381,48 @@ struct Fixture: Sampling {
       precondition(opaque != transparent)
     }
     model.transparency = saved
+  }
+  @MainActor static func darkDisplay() async throws {
+    let recorder = Recorder()
+    let model = Monitor(source: recorder)
+    let rate = model.rate
+    model.hidden = ""
+    model.rate = 1
+    let wait = ProcessInfo.processInfo.isLowPowerModeEnabled ? 6 : 2.2
+    try await Task.sleep(for: .milliseconds(200))
+    var requests = await recorder.requests
+    precondition(requests.last == Metric.allCases)
+    model.dark = true
+    try await Task.sleep(for: .milliseconds(100))
+    await recorder.clear()
+    try await Task.sleep(for: .seconds(wait))
+    requests = await recorder.requests
+    precondition(requests.isEmpty)
+    model.dark = false
+    try await Task.sleep(for: .milliseconds(200))
+    requests = await recorder.requests
+    precondition(requests.last == Metric.allCases)
+    model.alerts.authorization = .authorized
+    model.alerts.configure(.io, limit: 1)
+    model.dark = true
+    try await Task.sleep(for: .milliseconds(100))
+    await recorder.clear()
+    try await Task.sleep(for: .seconds(wait))
+    requests = await recorder.requests
+    let watched = requests.count
+    precondition(watched >= 1 && requests.allSatisfy { $0 == [.io] })
+    // The alert already fired in the dark, so the same high reading cannot fire it again.
+    let busy = Sample(readings: [.io: Reading(100_000_000)])
+    for _ in 0..<2 { precondition(!model.alerts.shouldNotify(.io, sample: busy)) }
+    model.visible = true
+    model.dark = false
+    try await Task.sleep(for: .milliseconds(200))
+    requests = await recorder.requests
+    precondition(requests.last == Metric.allCases)
+    model.alerts.configure(.io, limit: nil)
+    model.rate = rate
+    model.pause()
+    print("Dark display: no alerts, no samples. With an alert:", watched, "samples of it")
   }
   @MainActor static func processRows() async throws {
     let model = Monitor()

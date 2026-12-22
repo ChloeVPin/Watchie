@@ -12,6 +12,8 @@ import SwiftUI
   var settingsSection = SettingsSection.overview
   var visible = false
   var stale = false
+  // Nobody reads a dark display, so only the metrics with an alert are sampled until it lights up.
+  var dark = false { didSet { if oldValue != dark { refresh() } } }
   var hidden = UserDefaults.standard.string(forKey: "hidden") ?? "" {
     didSet {
       save(hidden, "hidden")
@@ -140,17 +142,22 @@ import SwiftUI
         - .seconds(Date().timeIntervalSinceReferenceDate.remainder(dividingBy: 1))
       while !Task.isCancelled {
         let period = ProcessInfo.processInfo.isLowPowerModeEnabled ? max(5, rate) : rate
-        let enabled = metrics
         let watched = alerts.monitored
+        let enabled = dark ? metrics.filter(watched.contains) : metrics
+        if enabled.isEmpty { return }
         let priority = enabled.filter { menuMetrics.contains($0) || watched.contains($0) }
         let delay = visible || !priority.isEmpty ? period : max(period, 10)
-        if let last, Date().timeIntervalSince(last) > Double(max(delay * 3, 30)) {
+        // Alerts keep sampling in the dark. The other metrics then have a gap when the display wakes.
+        if let seen = dark ? last : lastFull,
+          Date().timeIntervalSince(seen) > Double(max(delay * 3, 30))
+        {
           pauseForGap()
           await source.reset()
         }
         let full =
-          visible || priority.isEmpty || priority.count == enabled.count
-          || Date().timeIntervalSince(lastFull ?? .distantPast) >= 9.8
+          !dark
+          && (visible || priority.isEmpty || priority.count == enabled.count
+            || Date().timeIntervalSince(lastFull ?? .distantPast) >= 9.8)
         let requested = full ? enabled : priority
         let result = await source.sample(requested, detail: visible && !settings ? selection : nil)
         guard !Task.isCancelled else { return }
@@ -344,13 +351,21 @@ private final class CompactReadingsView: NSView {
       self, selector: #selector(sleeping), name: NSWorkspace.willSleepNotification, object: nil)
     center.addObserver(
       self, selector: #selector(waking), name: NSWorkspace.didWakeNotification, object: nil)
+    center.addObserver(
+      self, selector: #selector(darkened), name: NSWorkspace.screensDidSleepNotification,
+      object: nil)
+    center.addObserver(
+      self, selector: #selector(lit), name: NSWorkspace.screensDidWakeNotification, object: nil)
   }
   func applicationWillTerminate(_ notification: Notification) { monitor.awake.stop() }
   @objc func sleeping() { monitor.pause() }
   @objc func waking() {
     monitor.awake.checkTime()
+    monitor.dark = false
     monitor.refresh(reset: true)
   }
+  @objc func darkened() { monitor.dark = true }
+  @objc func lit() { monitor.dark = false }
   private var lastLabel: MenuReadings?
   private var displayedMetrics: [Metric] = []
   private var menuLogo: NSImageView?
@@ -418,6 +433,7 @@ private final class CompactReadingsView: NSView {
       panel.contentViewController = host
     }
     monitor.visible = true
+    monitor.dark = false
     monitor.refresh()
     panel.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
     panel.contentViewController?.view.window?.makeKey()
