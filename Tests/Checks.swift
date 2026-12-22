@@ -102,6 +102,7 @@ import Foundation
       print(metric.rawValue, r.value.map(metric.display) ?? r.note)
     }
     print("Live probes", Chip.current, live.readings[.temperature]?.breakdown ?? [])
+    precondition(live.restricted && memoryMatchesKernel(live.readings[.memory]))
     if Hardware.fanless {
       precondition(
         live.readings[.fans]?.note == "Fanless Mac" && live.readings[.fans]?.value == nil)
@@ -154,5 +155,25 @@ import Foundation
     }
     precondition(
       Hardware.temperature(Chip(name: "")) { _ in nil }.note == "CPU sensors unavailable")
+  }
+  static func memoryMatchesKernel(_ reading: Reading?) -> Bool {
+    // vm_stat prints the kernel's page size, also when this check runs under Rosetta.
+    let tool = Process()
+    let pipe = Pipe()
+    tool.executableURL = URL(filePath: "/usr/bin/vm_stat")
+    tool.standardOutput = pipe
+    guard (try? tool.run()) != nil, let value = reading?.value else { return false }
+    let text = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+    func number(after label: String) -> Double {
+      guard let range = text.range(of: label) else { return 0 }
+      return Double(text[range.upperBound...].drop { !$0.isNumber }.prefix { $0.isNumber }) ?? 0
+    }
+    let pages =
+      number(after: "Pages active") + number(after: "Pages wired down")
+      + number(after: "Pages occupied by compressor")
+    let expected =
+      100 * pages * number(after: "page size of") / Double(ProcessInfo.processInfo.physicalMemory)
+    print("Memory", value, "vm_stat", expected)
+    return abs(value - expected) < 5
   }
 }

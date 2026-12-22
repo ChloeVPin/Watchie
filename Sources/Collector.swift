@@ -164,10 +164,14 @@ private func memory() -> Reading {
       host_statistics64(hostPort, HOST_VM_INFO64, $0, &count)
     }
   }
-  guard status == KERN_SUCCESS else { return Reading() }
+  // The counts are in kernel pages. Under Rosetta, getpagesize() returns the smaller Intel page.
+  var page: vm_size_t = 0
+  guard status == KERN_SUCCESS, host_page_size(hostPort, &page) == KERN_SUCCESS else {
+    return Reading()
+  }
   let used =
     (Double(data.active_count) + Double(data.wire_count) + Double(data.compressor_page_count))
-    * Double(getpagesize())
+    * Double(page)
   let total = Double(ProcessInfo.processInfo.physicalMemory)
   return Reading(100 * used / total, "\(bytes(used)) of \(bytes(total))")
 }
