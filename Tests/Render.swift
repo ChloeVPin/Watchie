@@ -216,6 +216,14 @@ struct Fixture: Sampling {
     precondition(delegate.panel.isShown && model.visible && button.image != nil)
     print("Open", delegate.panel.contentSize)
     let allSize = delegate.panel.contentSize
+    let theme = model.theme
+    for (name, expected) in [("Dark", NSAppearance.Name.darkAqua), ("Light", .aqua)] {
+      model.theme = name
+      try await Task.sleep(for: .milliseconds(200))
+      let frame = delegate.panel.contentViewController?.view.window?.contentView?.superview
+      precondition(frame?.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == expected)
+    }
+    model.theme = theme
     model.pin(.network, enabled: false)
     model.setVisible(.memory, false)
     precondition(model.menuMetrics == [.cpu])

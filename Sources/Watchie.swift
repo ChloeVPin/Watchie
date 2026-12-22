@@ -55,7 +55,14 @@ import SwiftUI
   }
   func clearMenu() { menuMetrics = [] }
   var theme = UserDefaults.standard.string(forKey: "theme") ?? "System" {
-    didSet { save(theme, "theme") }
+    didSet {
+      save(theme, "theme")
+      themed()
+    }
+  }
+  var appearance: NSAppearance? {
+    theme == "Dark"
+      ? NSAppearance(named: .darkAqua) : theme == "Light" ? NSAppearance(named: .aqua) : nil
   }
   var transparency = (UserDefaults.standard.object(forKey: "transparency") as? Double ?? 0.06)
     .clamped(to: 0...1)
@@ -89,6 +96,7 @@ import SwiftUI
   var metrics: [Metric] { Preferences.enabled(hidden) }
 
   var changed: () -> Void = {}
+  var themed: () -> Void = {}
   var dismiss: () -> Void = {}
   func back() {
     if settings {
@@ -311,6 +319,7 @@ private final class CompactReadingsView: NSView {
     let newPanel = NSPopover()
     newPanel.behavior = .transient
     newPanel.animates = false
+    newPanel.appearance = monitor.appearance
     newPanel.delegate = self
     currentPanel = newPanel
     return newPanel
@@ -327,6 +336,7 @@ private final class CompactReadingsView: NSView {
     monitor.dismiss = { [weak self] in self?.currentPanel?.close() }
     monitor.changed = { [weak self] in self?.updateLabel() }
     monitor.awake.changed = { [weak self] in self?.updateLabel() }
+    monitor.themed = { [weak self] in self?.currentPanel?.appearance = self?.monitor.appearance }
     updateLabel()
     monitor.refresh()
     let center = NSWorkspace.shared.notificationCenter
