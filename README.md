@@ -15,7 +15,11 @@ Track CPU, memory and disk activity in your Mac’s menu bar.
 
 One DMG for Apple silicon and Intel Macs running macOS 14 or later. Open the DMG, drag Watchie into Applications, then open it from there.
 
-**If macOS can’t verify Watchie** on first launch, it’s because the app is ad hoc signed and hasn’t been notarized by Apple. If you trust the download, go to **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** next to Watchie, then confirm with **Open**.
+**macOS can’t verify Watchie** on first launch, because the app is ad hoc signed and hasn’t been notarized by Apple. If you trust the download:
+
+1. Open Watchie once and close the warning with **Done**.
+2. Go to **System Settings → Privacy & Security**, scroll to **Security** and click **Open Anyway** next to Watchie.
+3. When the warning comes back, click **Open**.
 
 If macOS says the app is damaged or will harm your Mac, stop and [check Apple’s guidance](https://support.apple.com/en-us/102445).
 
