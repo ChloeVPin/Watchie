@@ -30,7 +30,7 @@ The v0.1.0 DMG was mounted read-only and the copied app launched in both native 
 
 ## Data
 
-Collector runs in an actor. Monitor owns a single cancellable sampling loop. Panel renders up to 60 samples per metric. Only preferences persist. The default two-second interval becomes ten seconds when closed in icon mode without alerts. With menu values or authorized alerts, all selected metrics keep their selected interval while the other metrics update roughly every ten seconds. The popover releases its SwiftUI host when closed. Low Power Mode sets a five-second floor. Process rankings run only in CPU or memory detail. Sleep clears history and wake resets counters.
+Collector runs in an actor. Monitor owns a single cancellable sampling loop. Panel renders up to 60 samples per metric. Only preferences persist. Version 0.1.1 changed the bundle ID from `local.watchie.monitor` to `com.chloe.watchie`. The first launch copies the old settings, moves the login item and, if alerts were set, asks for notification permission again. The default two-second interval becomes ten seconds when closed in icon mode without alerts. With menu values or authorized alerts, all selected metrics keep their selected interval while the other metrics update roughly every ten seconds. The popover releases its SwiftUI host when closed. Low Power Mode sets a five-second floor. Process rankings run only in CPU or memory detail. Sleep clears history and wake resets counters. While the display is off, only metrics with an alert are sampled.
 
 | Reading | Source and limits |
 | --- | --- |

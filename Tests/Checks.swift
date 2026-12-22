@@ -13,6 +13,7 @@ import Foundation
     precondition(fans.map { $0.value } == [0, 2350] && fans.last?.name == "Fan 2")
     precondition(Hardware.fanValues { _ in nil }.isEmpty)
     temperatures()
+    carryOver()
     var meter = DiskMeter()
     precondition(meter.measure(["a": Pair(a: 10, b: 20)], at: 1).value == nil)
     let speed = meter.measure(["a": Pair(a: 110, b: 220)], at: 3)
@@ -155,6 +156,38 @@ import Foundation
     }
     precondition(
       Hardware.temperature(Chip(name: "")) { _ in nil }.note == "CPU sensors unavailable")
+  }
+  // Uses two made-up domains, never the ones Watchie saves to.
+  static func carryOver() {
+    let defaults = UserDefaults.standard
+    let old = "watchie.test.old"
+    let new = "watchie.test.new"
+    func clear() { for name in [old, new] { defaults.removePersistentDomain(forName: name) } }
+    clear()
+    defer { clear() }
+    defaults.setPersistentDomain(
+      [
+        "theme": "Dark", "rate": 5, "hidden": "Fans", "menuMetrics": "CPU,Memory",
+        "transparency": 0.4, "featuredMetrics": ["GPU", "CPU"], "thresholds": ["CPU": 85.0],
+      ], forName: old)
+    defaults.setPersistentDomain(["rate": 1], forName: new)
+    precondition(Preferences.carryOver(from: old, to: new))
+    var moved = defaults.persistentDomain(forName: new) ?? [:]
+    precondition(moved["theme"] as? String == "Dark" && moved["hidden"] as? String == "Fans")
+    precondition(moved["menuMetrics"] as? String == "CPU,Memory")
+    precondition(moved["transparency"] as? Double == 0.4 && moved["rate"] as? Int == 1)
+    precondition(moved["featuredMetrics"] as? [String] == ["GPU", "CPU"])
+    precondition(moved["thresholds"] as? [String: Double] == ["CPU": 85])
+    precondition(defaults.persistentDomain(forName: old)?.count == 7)
+    // A setting removed later must not come back from the old domain.
+    moved["hidden"] = nil
+    defaults.setPersistentDomain(moved, forName: new)
+    precondition(!Preferences.carryOver(from: old, to: new))
+    precondition(defaults.persistentDomain(forName: new)?["hidden"] == nil)
+    clear()
+    precondition(Preferences.carryOver(from: old, to: new))
+    precondition(!Preferences.carryOver(from: old, to: new))
+    print("Settings carry over")
   }
   static func memoryMatchesKernel(_ reading: Reading?) -> Bool {
     // vm_stat prints the kernel's page size, also when this check runs under Rosetta.

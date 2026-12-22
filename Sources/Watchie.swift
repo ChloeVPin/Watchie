@@ -312,7 +312,11 @@ private final class CompactReadingsView: NSView {
 
 @MainActor final class Delegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
   let monitor: Monitor
+  private var carriedOver = false
   override init() {
+    if let id = Bundle.main.bundleIdentifier {
+      carriedOver = Preferences.carryOver(from: Preferences.firstDomain, to: id)
+    }
     monitor = Monitor()
     super.init()
   }
@@ -334,7 +338,8 @@ private final class CompactReadingsView: NSView {
   let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
   func applicationDidFinishLaunching(_ notification: Notification) {
     guard let button = item.button else { return }
-    monitor.alerts.connect()
+    monitor.alerts.connect(renewing: carriedOver)
+    if carriedOver { LoginItem.carryOver() }
     button.target = self
     button.action = #selector(toggle)
     button.image = WatchieMark.menuImage

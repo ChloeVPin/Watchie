@@ -201,6 +201,19 @@ struct Preferences {
     return result
   }
   static func interval(_ value: Int) -> Int { [1, 2, 5, 10].contains(value) ? value : 2 }
+
+  static let firstDomain = "local.watchie.monitor"
+  // macOS files settings under the bundle ID, which changed after 0.1.0. Copy them on the first
+  // launch and leave the old ones alone, so 0.1.0 still opens as it was. True on that launch only.
+  static func carryOver(from old: String, to new: String) -> Bool {
+    let defaults = UserDefaults.standard
+    var settings = defaults.persistentDomain(forName: new) ?? [:]
+    guard settings["carriedOver"] == nil else { return false }
+    settings.merge(defaults.persistentDomain(forName: old) ?? [:]) { current, _ in current }
+    settings["carriedOver"] = true
+    defaults.setPersistentDomain(settings, forName: new)
+    return true
+  }
 }
 
 extension Metric {

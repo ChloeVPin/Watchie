@@ -1,4 +1,5 @@
 import IOKit.pwr_mgt
+import ServiceManagement
 import SwiftUI
 import UserNotifications
 
@@ -111,10 +112,14 @@ extension Metric {
   var enabled: Bool { authorization == .authorized || authorization == .provisional }
   var monitored: [Metric] { enabled ? Metric.allCases.filter { limits[$0.rawValue] != nil } : [] }
   private var bundled: Bool { Bundle.main.bundleURL.pathExtension == "app" }
-  func connect() {
+  func connect(renewing: Bool = false) {
     guard bundled else { return }
     UNUserNotificationCenter.current().delegate = self
-    Task { await update() }
+    Task {
+      await update()
+      // The permission belonged to the old bundle ID. Without a new one, saved alerts stay silent.
+      if renewing, !limits.isEmpty, authorization == .notDetermined { await authorize() }
+    }
   }
   func update() async {
     guard bundled else { return }
@@ -181,6 +186,35 @@ extension Metric {
   nonisolated func userNotificationCenter(
     _ center: UNUserNotificationCenter, willPresent notification: UNNotification
   ) async -> UNNotificationPresentationOptions { [.banner, .list, .sound] }
+}
+
+// ServiceManagement only answers for the current bundle ID. The older list of login items still
+// shows the one that 0.1.0 registered, so replace it with one for this bundle ID.
+@MainActor enum LoginItem {
+  static func isOurs(_ item: URL, app: URL, id: String?) -> Bool {
+    item.standardizedFileURL.path == app.standardizedFileURL.path || id == Preferences.firstDomain
+  }
+  @available(macOS, deprecated: 14, message: "Only for the first launch after 0.1.0")
+  static func carryOver() {
+    guard SMAppService.mainApp.status != .enabled,
+      // The value of kLSSharedFileListSessionLoginItems, a global that Swift 6 does not accept.
+      let list = LSSharedFileListCreate(
+        nil, "com.apple.LSSharedFileList.SessionLoginItems" as CFString, nil)?.takeRetainedValue(),
+      let items = LSSharedFileListCopySnapshot(list, nil)?.takeRetainedValue()
+        as? [LSSharedFileListItem]
+    else { return }
+    let quietly = UInt32(
+      kLSSharedFileListNoUserInteraction | kLSSharedFileListDoNotMountVolumes)
+    let old = items.filter {
+      guard
+        let url = LSSharedFileListItemCopyResolvedURL($0, quietly, nil)?.takeRetainedValue() as URL?
+      else { return false }
+      return isOurs(url, app: Bundle.main.bundleURL, id: Bundle(url: url)?.bundleIdentifier)
+    }
+    guard !old.isEmpty else { return }
+    for item in old { LSSharedFileListItemRemove(list, item) }
+    try? SMAppService.mainApp.register()
+  }
 }
 
 struct AwakeSettings: View {

@@ -99,6 +99,11 @@ actor Recorder: Sampling {
     print("Alert and power checks passed")
     try await darkDisplay()
     try await processRows()
+    let app = URL(filePath: "/Applications/Watchie.app", directoryHint: .isDirectory)
+    let other = URL(filePath: "/Applications/Other.app")
+    precondition(LoginItem.isOurs(URL(filePath: "/Applications/Watchie.app"), app: app, id: nil))
+    precondition(LoginItem.isOurs(other, app: app, id: "local.watchie.monitor"))
+    precondition(!LoginItem.isOurs(other, app: app, id: "com.example.other"))
     model.hidden = ""
     model.restoreFeatured()
     model.feature(.network, on: .left)
