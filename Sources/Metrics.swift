@@ -43,7 +43,7 @@ enum Metric: String, CaseIterable, Identifiable {
   var definition: String {
     switch self {
     case .temperature:
-      "Highest available CPU, GPU or battery probe. Each component shows its warmest readable sensor. Sensor coverage varies by Mac."
+      "Highest CPU, GPU or battery probe. Each component shows its warmest readable sensor. Without a CPU sensor, Watchie shows no overall temperature."
     case .fans:
       "Highest current fan speed in revolutions per minute. A stopped fan can report zero. Watchie never changes fan speeds."
     case .io:

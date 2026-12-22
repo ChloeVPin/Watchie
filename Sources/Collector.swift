@@ -36,18 +36,10 @@ actor Collector: Sampling {
         if controller == nil && (metric == .temperature || !Hardware.fanless) {
           controller = SensorController()
         }
-        let sensors = Hardware.sensors(metric, controller: controller)
+        let read = { [controller] (key: String) in controller?.read(key) }
+        result.readings[metric] =
+          metric == .fans ? Hardware.fans(read: read) : Hardware.temperature(.current, read: read)
         if controller?.disconnected == true { controller = nil }
-        if let peak = sensors.max(by: { $0.value < $1.value }) {
-          result.readings[metric] = Reading(
-            peak.value, peak.name + " · highest", breakdown: sensors)
-        } else {
-          result.readings[metric] = Reading(
-            nil,
-            metric == .fans
-              ? (Hardware.fanless ? "Fanless Mac" : "Fan sensors unavailable")
-              : "No readable probes")
-        }
       case .cpu:
         let current = cpuTicks()
         let load = current?.usage(from: cpu)

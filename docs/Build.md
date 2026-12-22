@@ -42,7 +42,7 @@ Collector runs in an actor. Monitor owns a single cancellable sampling loop. Pan
 | Battery | IOKit internal power source. Desktops may have none. |
 | GPU | Optional IOAccelerator registry counter. The driver key is undocumented and may disappear. |
 | Thermal | ProcessInfo thermal pressure. |
-| [Temperature](temperature.png) | Highest readable CPU, GPU or battery sensor. Detail lists each component’s peak in °C. |
+| [Temperature](temperature.png) | Highest readable CPU, GPU or battery sensor, from a key list for each chip (M1 to M6 and Intel). Without a CPU sensor it shows a dash and the reason. Detail lists each component’s peak in °C. Only the M2 list was checked on a real Mac. The others were tested with fixtures. |
 | Fans | Read-only RPM per fan. A stopped fan can report zero. Known fanless models show Fanless Mac. |
 | [Disk I/O](io.png) | IOBlockStorageDriver byte deltas across physical drives per second. Menu shows both directions. Chart and alerts use their sum. Resets the baseline after drive changes. |
 

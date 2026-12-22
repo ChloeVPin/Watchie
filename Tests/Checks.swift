@@ -12,6 +12,7 @@ import Foundation
     let fans = Hardware.fanValues { ["FNum": 4, "F0Ac": 0, "F1Ac": 2350, "F2Ac": -1][$0] }
     precondition(fans.map { $0.value } == [0, 2350] && fans.last?.name == "Fan 2")
     precondition(Hardware.fanValues { _ in nil }.isEmpty)
+    temperatures()
     var meter = DiskMeter()
     precondition(meter.measure(["a": Pair(a: 10, b: 20)], at: 1).value == nil)
     let speed = meter.measure(["a": Pair(a: 110, b: 220)], at: 3)
@@ -100,7 +101,7 @@ import Foundation
       let r = live.readings[metric] ?? Reading()
       print(metric.rawValue, r.value.map(metric.display) ?? r.note)
     }
-    print("Live probes", live.readings[.temperature]?.breakdown ?? [])
+    print("Live probes", Chip.current, live.readings[.temperature]?.breakdown ?? [])
     if Hardware.fanless {
       precondition(
         live.readings[.fans]?.note == "Fanless Mac" && live.readings[.fans]?.value == nil)
@@ -114,5 +115,44 @@ import Foundation
     let wake = await collector.sample([.cpu, .network], detail: nil)
     precondition(wake.readings[.cpu]?.value == nil && wake.readings[.network]?.value == nil)
     print("Checks passed")
+  }
+  // One made-up Mac per generation. The decoy is a hotter key that belongs to another chip.
+  static func temperatures() {
+    typealias Probes = [String: Double]
+    let macs: [(name: String, chip: Chip, keys: Int, cpu: Probes, gpu: Probes, decoy: String)] = [
+      ("Apple M1 Pro", .apple(1), 10, ["Tp09": 52, "Tp0T": 88.5], ["Tg05": 61], "Tf4E"),
+      ("Apple M2", .apple(2), 12, ["Tp1h": 47, "Tp0j": 88.5], ["Tg0f": 61], "Te05"),
+      ("Apple M3 Max", .apple(3), 16, ["Te05": 47, "Tf4E": 88.5], ["Tf14": 61], "Tp01"),
+      ("Apple M4", .apple(4), 12, ["Te0S": 47, "Tp0e": 88.5], ["Tg0G": 61], "Tf04"),
+      ("Apple M4 Max", .apple(4), 12, ["Te05": 47, "Tp0V": 88.5], ["Tg1U": 61], "Tf04"),
+      ("Apple M5", .apple(5), 18, ["Tp00": 47, "Tp0y": 88.5], ["Tg0U": 61], "Te05"),
+      ("Apple M6 Pro", .apple(6), 18, ["Te07": 47, "Tp0m": 88.5], ["Tg1e": 61], "Tp00"),
+      (
+        "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz", .intel, 25, ["TC0P": 47, "TC3C": 88.5],
+        ["TG0D": 61], "Tp01"
+      ),
+    ]
+    for mac in macs {
+      let chip = Chip(name: mac.name)
+      precondition(chip == mac.chip && chip.probes.cpu.count == mac.keys, mac.name)
+      let keys = chip.probes.cpu + chip.probes.gpu
+      precondition(Set(keys).count == keys.count && keys.allSatisfy { $0.utf8.count == 4 })
+      let rest = mac.gpu.merging(["TB0T": 31, mac.decoy: 120]) { value, _ in value }
+      let all = rest.merging(mac.cpu) { value, _ in value }
+      let reading = Hardware.temperature(chip) { all[$0] }
+      precondition(reading.value == 88.5 && reading.note == "CPU · highest", mac.name)
+      precondition(reading.breakdown.map(\.name) == ["CPU", "GPU", "Battery"])
+      precondition(reading.breakdown.map(\.value) == [88.5, 61, 31])
+      let blind = Hardware.temperature(chip) { rest[$0] }
+      precondition(blind.value == nil && blind.note == "CPU sensors unavailable", mac.name)
+      precondition(blind.breakdown.map(\.value) == [61, 31])
+      print("Temperature fixture", mac.name, reading.value ?? 0)
+    }
+    for name in ["Apple M7", "Apple A18 Pro"] {
+      let later = Hardware.temperature(Chip(name: name)) { ["TB0T": 31, "Tp01": 88.5][$0] }
+      precondition(later.value == nil && later.note == "No sensor list for " + name)
+    }
+    precondition(
+      Hardware.temperature(Chip(name: "")) { _ in nil }.note == "CPU sensors unavailable")
   }
 }
