@@ -255,9 +255,11 @@ extension Metric {
 struct MenuReadings: Equatable {
   let title: String
   let description: String
-  init(metrics: [Metric], sample: Sample, stale: Bool = false) {
+  let awake: Bool
+  init(metrics: [Metric], sample: Sample, stale: Bool = false, awake: Bool = false) {
+    self.awake = awake
     var short: [String] = []
-    var full = ["Watchie"]
+    var full = awake ? ["Watchie", "Keep Awake is on"] : ["Watchie"]
     for metric in metrics {
       let reading = sample.readings[metric]
       let value = stale ? nil : reading?.value.map(metric.display)

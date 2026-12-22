@@ -180,7 +180,25 @@ struct Fixture: Sampling {
     try await Task.sleep(for: .milliseconds(200))
     try capture("ten-dark")
     button.appearance = nil
+    session.start(seconds: 60, display: false)
+    precondition(button.accessibilityLabel()?.hasPrefix("Watchie, Keep Awake is on") == true)
+    precondition(
+      button.subviews.compactMap { $0 as? NSImageView }.contains {
+        $0.image === WatchieMark.awakeImage && $0.frame.maxX <= overlay.frame.minX
+      })
+    precondition(overlay.frame.maxX <= button.bounds.maxX && button.imagePosition == .noImage)
+    try await Task.sleep(for: .milliseconds(200))
+    try capture("awake-ten")
+    session.stop()
+    precondition(button.imagePosition == .noImage)
+    session.start(seconds: 60, display: false)
     model.clearMenu()
+    precondition(button.image === WatchieMark.awakeImage && button.image?.isTemplate == true)
+    try await Task.sleep(for: .milliseconds(200))
+    try capture("awake-icon")
+    session.stop()
+    precondition(button.image === WatchieMark.menuImage)
+    precondition(button.accessibilityLabel()?.contains("Keep Awake") == false)
     precondition(button.title.isEmpty && Monitor(source: Fixture()).menuMetrics.isEmpty)
     model.pin(.network, enabled: true)
     model.pin(.memory, enabled: true)

@@ -42,7 +42,7 @@ import SwiftUI
     }
   }
   var menuReadings: MenuReadings {
-    MenuReadings(metrics: menuMetrics, sample: latest, stale: stale)
+    MenuReadings(metrics: menuMetrics, sample: latest, stale: stale, awake: awake.active)
   }
   func pin(_ metric: Metric, enabled: Bool) {
     guard enabled != menuMetrics.contains(metric) else { return }
@@ -198,6 +198,30 @@ import SwiftUI
     mark.accessibilityDescription = "Watchie"
     return mark
   }()
+  // The same mark with a small cup beside it, the symbol the panel uses for Keep Awake.
+  static let awakeImage: NSImage = {
+    let logo = menuImage
+    guard
+      let cup = NSImage(systemSymbolName: "cup.and.saucer.fill", accessibilityDescription: nil)?
+        .withSymbolConfiguration(.init(pointSize: 9, weight: .semibold))
+    else { return logo }
+    let height = max(logo.size.height, cup.size.height)
+    let size = NSSize(width: ceil(logo.size.width + 3 + cup.size.width), height: height)
+    let mark = NSImage(size: size, flipped: false) { _ in
+      logo.draw(
+        in: NSRect(
+          origin: NSPoint(x: 0, y: (height - logo.size.height) / 2), size: logo.size))
+      cup.draw(
+        in: NSRect(
+          origin: NSPoint(x: logo.size.width + 3, y: (height - cup.size.height) / 2),
+          size: cup.size))
+      return true
+    }
+    mark.isTemplate = true
+    mark.accessibilityDescription = "Watchie, Keep Awake is on"
+    return mark
+  }()
+  static func menu(awake: Bool) -> NSImage { awake ? awakeImage : menuImage }
   static let image: NSImage = {
     guard let url = Bundle.main.url(forResource: "Watchie Signal Outline", withExtension: "svg"),
       let image = NSImage(contentsOf: url)
@@ -302,6 +326,7 @@ private final class CompactReadingsView: NSView {
     button.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
     monitor.dismiss = { [weak self] in self?.currentPanel?.close() }
     monitor.changed = { [weak self] in self?.updateLabel() }
+    monitor.awake.changed = { [weak self] in self?.updateLabel() }
     updateLabel()
     monitor.refresh()
     let center = NSWorkspace.shared.notificationCenter
@@ -324,17 +349,17 @@ private final class CompactReadingsView: NSView {
     guard let button = item.button else { return }
     let readings = monitor.menuReadings
     guard lastLabel != readings else { return }
-    let changedSelection = displayedMetrics != monitor.menuMetrics
+    let mark = WatchieMark.menu(awake: readings.awake)
+    let changedSelection = displayedMetrics != monitor.menuMetrics || button.image !== mark
     let title = readings.title
     if changedSelection || lastLabel?.title != title {
       displayedMetrics = monitor.menuMetrics
+      if button.image !== mark { button.image = mark }
       if title.contains("\n") {
         let width = compactView.update(title)
         if compactView.superview == nil {
           button.title = ""
-          button.imagePosition = .noImage
-          let logo = MenuLogoView(image: WatchieMark.menuImage)
-          logo.frame = NSRect(x: 6, y: 0, width: 22, height: button.bounds.height)
+          let logo = MenuLogoView(image: mark)
           logo.setAccessibilityElement(false)
           button.addSubview(logo)
           menuLogo = logo
@@ -343,11 +368,17 @@ private final class CompactReadingsView: NSView {
           compactView.setAccessibilityElement(false)
           button.addSubview(compactView)
         }
-        let needed = width + 37
+        // Setting the button's image, as above, also makes AppKit show it again.
+        if button.imagePosition != .noImage { button.imagePosition = .noImage }
+        menuLogo?.image = mark
+        menuLogo?.frame = NSRect(
+          x: 6, y: 0, width: mark.size.width, height: button.bounds.height)
+        let needed = width + mark.size.width + 15
         if changedSelection || needed > item.length || needed + 40 < item.length {
           item.length = ceil(needed / 16) * 16
           compactView.frame = NSRect(
-            x: 31, y: 0, width: item.length - 34, height: button.bounds.height)
+            x: mark.size.width + 9, y: 0, width: item.length - mark.size.width - 12,
+            height: button.bounds.height)
         }
         compactView.render()
       } else {

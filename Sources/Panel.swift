@@ -498,8 +498,8 @@ struct PreferencesView: View {
           if model.settingsSection == .menuBar {
             Section {
               HStack(spacing: 7) {
-                Image(nsImage: WatchieMark.menuImage).renderingMode(.template).accessibilityHidden(
-                  true)
+                Image(nsImage: WatchieMark.menu(awake: model.awake.active)).renderingMode(.template)
+                  .accessibilityHidden(true)
                 if !model.menuMetrics.isEmpty {
                   Text(model.menuReadings.title).font(
                     (model.menuMetrics.count > 3 ? Font.caption : .body).monospacedDigit()

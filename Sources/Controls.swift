@@ -3,7 +3,8 @@ import SwiftUI
 import UserNotifications
 
 @MainActor @Observable final class AwakeSession {
-  private var token: IOPMAssertionID = 0
+  private var token: IOPMAssertionID = 0 { didSet { changed() } }
+  @ObservationIgnored var changed: () -> Void = {}
   private var expiration: Task<Void, Never>?
   private(set) var end: Date?
   private(set) var display = false
