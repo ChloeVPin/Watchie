@@ -28,12 +28,15 @@ extension Metric {
 struct Trace: View {
   let metric: Metric
   let points: [Point]
+  var tint: Color?
+  var width: CGFloat = 2
   @Environment(\.colorScheme) var scheme
   @Environment(\.colorSchemeContrast) var contrast
   var body: some View {
     Canvas { context, size in
       guard let first = points.first, let last = points.last, last.time > first.time else { return }
       let ceiling = metric.ceiling(points)
+      let ink = tint ?? metric.ink(in: scheme)
       var line = Path()
       for p in points {
         let x = size.width * (p.time - first.time) / (last.time - first.time)
@@ -55,14 +58,12 @@ struct Trace: View {
       context.fill(
         area,
         with: .linearGradient(
-          Gradient(colors: [
-            metric.ink(in: scheme).opacity(0.32), metric.ink(in: scheme).opacity(0.035),
-          ]),
+          Gradient(colors: [ink.opacity(tint == nil ? 0.32 : 0.12), ink.opacity(0.03)]),
           startPoint: CGPoint(x: 0, y: line.boundingRect.minY),
           endPoint: CGPoint(x: 0, y: size.height)))
       context.stroke(
-        line, with: .color(contrast == .increased ? .primary : metric.ink(in: scheme)),
-        style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+        line, with: .color(contrast == .increased ? .primary : ink),
+        style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
     }.accessibilityHidden(true)
   }
 }
@@ -152,13 +153,24 @@ private struct OverviewItem: View {
   let metric: Metric
   let reading: Reading
   let points: [Point]
+  let note: String
   let featured: Bool
+  let pastLimit: Bool
   let action: () -> Void
   @State private var hovered = false
   @Environment(\.colorScheme) var scheme
   @Environment(\.colorSchemeContrast) var contrast
   private var value: String { reading.value.map(metric.display) ?? "—" }
-  private var color: Color { contrast == .increased ? .primary : metric.ink(in: scheme) }
+  // The cards have a colour each. In the rows colour means one thing: past the limit you set.
+  private var color: Color {
+    if pastLimit && !featured { return warning }
+    return contrast == .increased ? .primary : featured ? metric.ink(in: scheme) : .primary.opacity(0.7)
+  }
+  private var warning: Color { Metric.thermal.ink(in: scheme) }
+  private var spoken: String {
+    if reading.isPending { return "Loading" }
+    return value + ", " + note + (pastLimit ? ", past your alert limit" : "")
+  }
   var body: some View {
     Button(action: action) {
       if featured {
@@ -172,9 +184,9 @@ private struct OverviewItem: View {
             Skeleton(106, 9).frame(height: 13)
           } else {
             Text(value).font(.system(size: 30, weight: .semibold, design: .rounded))
-              .monospacedDigit()
+              .monospacedDigit().foregroundStyle(pastLimit ? warning : .primary)
               .lineLimit(1).minimumScaleFactor(0.58).frame(height: 36, alignment: .leading)
-            Text(reading.note).font(.caption).foregroundStyle(.primary.opacity(0.72)).lineLimit(1)
+            Text(note).font(.caption).foregroundStyle(.primary.opacity(0.72)).lineLimit(1)
               .minimumScaleFactor(0.8)
           }
           Group {
@@ -203,7 +215,7 @@ private struct OverviewItem: View {
               || [.cpu, .memory, .disk, .network, .battery, .temperature, .fans, .io].contains(
                 metric)
             {
-              Text(reading.note).font(.caption).foregroundStyle(.primary.opacity(0.72)).lineLimit(1)
+              Text(note).font(.caption).foregroundStyle(.primary.opacity(0.72)).lineLimit(1)
                 .minimumScaleFactor(0.85)
             }
           }
@@ -213,7 +225,8 @@ private struct OverviewItem: View {
           if trace && points.count < 2 && (reading.isPending || reading.value != nil) {
             Skeleton(58, 16)
           } else if trace {
-            Trace(metric: metric, points: points).frame(width: 58, height: 24)
+            Trace(metric: metric, points: points, tint: color, width: 1.5).frame(
+              width: 58, height: 24)
           } else if reading.isPending && (metric == .disk || metric == .battery) {
             Skeleton(58, 5)
           } else if let amount = reading.value, metric == .disk || metric == .battery {
@@ -226,6 +239,7 @@ private struct OverviewItem: View {
               width: 82, alignment: .trailing)
           } else {
             Text(value).monospacedDigit().fontWeight(.medium).lineLimit(1).minimumScaleFactor(0.7)
+              .foregroundStyle(pastLimit ? warning : .primary)
               .frame(width: 82, alignment: .trailing)
           }
         }.padding(.horizontal, 10).frame(height: 43).contentShape(Rectangle())
@@ -233,9 +247,7 @@ private struct OverviewItem: View {
             Color.primary.opacity(hovered ? 0.06 : 0), in: RoundedRectangle(cornerRadius: 11))
       }
     }.buttonStyle(.plain).onHover { hovered = $0 }
-      .accessibilityLabel(metric.name).accessibilityValue(
-        reading.isPending ? "Loading" : value + ", " + reading.note
-      )
+      .accessibilityLabel(metric.name).accessibilityValue(spoken)
       .help("Inspect \(metric.rawValue)")
   }
 }
@@ -266,17 +278,9 @@ struct Panel: View {
         Spacer()
         if model.stale { Text("Stale").foregroundStyle(.primary.opacity(0.76)) }
         if !model.settings {
-          Button {
-            model.settingsSection = .awake
-            model.settings = true
-            model.refresh()
-          } label: {
-            Image(systemName: model.awake.active ? "cup.and.saucer.fill" : "cup.and.saucer")
-              .foregroundStyle(model.awake.active ? Color.accentColor : Color.primary)
-          }.help(model.awake.active ? "Keep Awake is on" : "Keep Awake").accessibilityLabel(
-            model.awake.active ? "Keep Awake is on" : "Keep Awake")
+          AwakeMenu(model: model)
           Button("Settings", systemImage: "gearshape") {
-            model.settingsSection = .overview
+            model.settingsSection = .metrics
             model.settings = true
             model.refresh()
           }.labelStyle(.iconOnly).keyboardShortcut(",", modifiers: .command).help("Settings")
@@ -299,6 +303,13 @@ struct Panel: View {
           }
           ForEach(other) { metric in item(metric, featured: false) }
         }.padding(.horizontal, 14).padding(.bottom, 10)
+          .background {
+            // Thermal keeps its shortcut while it shares a row.
+            if model.sharesRow {
+              Button("Thermal") { model.selection = .thermal }
+                .keyboardShortcut("7", modifiers: .command).opacity(0).accessibilityHidden(true)
+            }
+          }
       }
       if !model.settings {
         Divider()
@@ -333,7 +344,8 @@ struct Panel: View {
   private func item(_ metric: Metric, featured: Bool) -> some View {
     OverviewItem(
       metric: metric, reading: model.latest.readings[metric] ?? .pending,
-      points: model.history[metric]?.points ?? [], featured: featured
+      points: model.history[metric]?.points ?? [], note: model.note(metric), featured: featured,
+      pastLimit: model.isPastLimit(metric)
     ) { model.selection = metric }
     .keyboardShortcut(
       KeyEquivalent(Character(String(((Metric.allCases.firstIndex(of: metric) ?? 0) + 1) % 10))),
@@ -389,8 +401,25 @@ struct Panel: View {
       if !reading.breakdown.isEmpty {
         Divider()
         ForEach(reading.breakdown, id: \.name) { probe in
-          LabeledContent(probe.name, value: m.display(probe.value)).monospacedDigit()
+          HStack {
+            Text(probe.name)
+            Spacer()
+            Text(m.display(probe.value)).monospacedDigit()
+          }.accessibilityElement(children: .combine)
         }
+      }
+      if m == .temperature, model.sharesRow, let level = model.latest.readings[.thermal]?.value {
+        Divider()
+        Button {
+          model.selection = .thermal
+        } label: {
+          HStack {
+            Text("Thermal pressure")
+            Spacer()
+            Text(Metric.thermal.display(level))
+            Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.secondary)
+          }.contentShape(Rectangle())
+        }.buttonStyle(.plain).help("Inspect Thermal")
       }
       if m == .cpu || m == .memory {
         Divider()
@@ -450,165 +479,64 @@ private struct ProcessIcon: View {
   }
 }
 
+// Starts and stops Keep Awake from the header. A date, or keeping the display on, is in Settings.
+private struct AwakeMenu: View {
+  let model: Monitor
+  private var on: Bool { model.awake.active }
+  var body: some View {
+    Menu {
+      if on {
+        Section(
+          model.awake.end.map { "On until \($0.formatted(date: .omitted, time: .shortened))" }
+            ?? "On until stopped"
+        ) {
+          Button("Stop Keep Awake") { model.awake.stop() }
+        }
+      } else {
+        Section("Keep Awake") {
+          ForEach([15, 60, 240, 480], id: \.self) { minutes in
+            Button(
+              Duration.seconds(minutes * 60).formatted(
+                .units(allowed: [.hours, .minutes], width: .wide))
+            ) { model.awake.start(seconds: Double(minutes) * 60, display: false) }
+          }
+          Button("Until stopped") { model.awake.start(seconds: nil, display: false) }
+        }
+      }
+      Divider()
+      Button("More Options…") {
+        model.settingsSection = .awake
+        model.settings = true
+        model.refresh()
+      }
+    } label: {
+      Image(systemName: on ? "cup.and.saucer.fill" : "cup.and.saucer")
+        .foregroundStyle(on ? Color.accentColor : Color.primary)
+    }.menuStyle(.button).menuIndicator(.hidden).fixedSize()
+      .help(on ? "Keep Awake is on" : "Keep Awake").accessibilityLabel(
+        on ? "Keep Awake is on" : "Keep Awake")
+  }
+}
+
 struct PreferencesView: View {
   @Bindable var model: Monitor
   let locked: Bool
   @State var login = SMAppService.mainApp.status
   @State var error = ""
+  private static let column: CGFloat = 58
   var body: some View {
     VStack(spacing: 0) {
-      VStack(alignment: .leading, spacing: 6) {
-        HStack {
-          Text("Transparency").font(.headline)
-          Spacer()
-          if locked {
-            Text("Controlled by Accessibility").font(.caption).foregroundStyle(.secondary)
-          } else {
-            Text(model.transparency.formatted(.percent.precision(.fractionLength(0))))
-              .monospacedDigit().foregroundStyle(.secondary)
-          }
-        }
-        Slider(value: locked ? .constant(0) : $model.transparency, in: 0...1) {
-          Text("Transparency")
-        } minimumValueLabel: {
-          Text("Opaque").font(.caption)
-        } maximumValueLabel: {
-          Text("Transparent").font(.caption)
-        }.labelsHidden().disabled(locked)
-          .accessibilityLabel("Panel transparency")
-          .accessibilityValue(
-            locked ? "Opaque" : model.transparency.formatted(.percent.precision(.fractionLength(0)))
-          )
-      }.padding(16)
-      Divider()
       Picker("Settings section", selection: $model.settingsSection) {
-        Text("Overview").tag(Monitor.SettingsSection.overview)
-        Text("Menu Bar").tag(Monitor.SettingsSection.menuBar)
+        Text("Metrics").tag(Monitor.SettingsSection.metrics)
         Text("Alerts").tag(Monitor.SettingsSection.alerts)
         Text("Awake").tag(Monitor.SettingsSection.awake)
         Text("General").tag(Monitor.SettingsSection.general)
-      }.pickerStyle(.segmented).controlSize(.small).labelsHidden().padding(.horizontal, 18).padding(
-        .top, 12)
-      if model.settingsSection == .alerts {
-        AlertSettings(model: model)
-      } else if model.settingsSection == .awake {
-        AwakeSettings(session: model.awake)
-      } else {
-        Form {
-          if model.settingsSection == .menuBar {
-            Section {
-              HStack(spacing: 7) {
-                Image(nsImage: WatchieMark.menu(awake: model.awake.active)).renderingMode(.template)
-                  .accessibilityHidden(true)
-                if !model.menuMetrics.isEmpty {
-                  Text(model.menuReadings.title).font(
-                    (model.menuMetrics.count > 3 ? Font.caption : .body).monospacedDigit()
-                  ).multilineTextAlignment(
-                    .center
-                  ).fixedSize(horizontal: false, vertical: true)
-                }
-              }.frame(maxWidth: .infinity).padding(.vertical, 6).accessibilityElement(
-                children: .ignore
-              ).accessibilityLabel(model.menuReadings.description)
-            } header: {
-              HStack {
-                Text("Live preview")
-                Spacer()
-                Button("Icon only") { model.clearMenu() }.buttonStyle(.link).font(.caption)
-                  .disabled(
-                    model.menuMetrics.isEmpty)
-              }
-            } footer: {
-              Text(
-                model.menuMetrics.count > 3
-                  ? "On crowded menu bars, macOS may hide wide items."
-                  : "Readings appear in the order you turn them on.")
-            }
-            Section("Show in menu bar") {
-              ForEach(Metric.allCases) { metric in
-                Toggle(
-                  isOn: Binding(
-                    get: { model.menuMetrics.contains(metric) },
-                    set: { model.pin(metric, enabled: $0) })
-                ) {
-                  Label(metric.name, systemImage: metric.symbol)
-                }
-              }
-            }
-          } else if model.settingsSection == .general {
-            Section("General") {
-              Picker("Refresh", selection: $model.rate) {
-                ForEach([1, 2, 5, 10], id: \.self) {
-                  Text(Duration.seconds($0).formatted(.units(allowed: [.seconds], width: .wide)))
-                    .tag(
-                      $0)
-                }
-              }
-              Picker("Appearance", selection: $model.theme) {
-                ForEach(["System", "Light", "Dark"], id: \.self) { Text($0).tag($0) }
-              }
-              Toggle(
-                "Launch at login",
-                isOn: Binding(
-                  get: { login == .enabled || login == .requiresApproval },
-                  set: { enabled in
-                    do {
-                      if enabled {
-                        try SMAppService.mainApp.register()
-                      } else {
-                        try SMAppService.mainApp.unregister()
-                      }
-                      error = ""
-                    } catch let reason { error = reason.localizedDescription }
-                    login = SMAppService.mainApp.status
-                  }))
-              if login == .requiresApproval {
-                Button("Review Login Items") { SMAppService.openSystemSettingsLoginItems() }
-              }
-              if !error.isEmpty { Text(error).font(.caption) }
-            }
-
-          } else {
-            Section {
-              ForEach(FeaturedMetrics.Side.allCases, id: \.self) { side in
-                Picker(
-                  side.rawValue,
-                  selection: Binding(
-                    get: { model.featured[side] }, set: { model.feature($0, on: side) })
-                ) {
-                  ForEach(Metric.allCases) { m in
-                    Label(m.name, systemImage: m.symbol).tag(m)
-                  }
-                }
-              }
-            } header: {
-              HStack {
-                Text("Featured metrics")
-                Spacer()
-                Button("Restore defaults") { model.restoreFeatured() }
-                  .buttonStyle(.link).font(.caption)
-                  .disabled(model.topMetrics == [.cpu, .memory])
-                  .help("Feature CPU on the left and Memory on the right")
-              }
-            } footer: {
-              Text(
-                model.topMetrics.count < 2
-                  ? "Hidden metrics return to their positions when enabled."
-                  : "Choose the other side’s metric to swap positions.")
-            }
-            Section("Visible metrics") {
-              ForEach(Metric.allCases) { m in
-                Toggle(
-                  isOn: Binding(
-                    get: { model.metrics.contains(m) }, set: { model.setVisible(m, $0) })
-                ) {
-                  Label(m.name, systemImage: m.symbol)
-                }.disabled(model.metrics == [m])
-              }
-            }
-          }
-        }.formStyle(.grouped).scrollContentBackground(.hidden).frame(
-          height: model.settingsSection == .general ? 246 : 492)
+      }.pickerStyle(.segmented).labelsHidden().padding(.horizontal, 20).padding(.top, 14)
+      switch model.settingsSection {
+      case .metrics: metrics
+      case .alerts: AlertSettings(model: model)
+      case .awake: AwakeSettings(session: model.awake)
+      case .general: general
       }
     }
     .onReceive(
@@ -617,5 +545,120 @@ struct PreferencesView: View {
       login = SMAppService.mainApp.status
       Task { await model.alerts.update() }
     }
+  }
+  private var metrics: some View {
+    Form {
+      Section {
+        ForEach(FeaturedMetrics.Side.allCases, id: \.self) { side in
+          Picker(
+            side.rawValue,
+            selection: Binding(
+              get: { model.featured[side] }, set: { model.feature($0, on: side) })
+          ) {
+            ForEach(model.available) { m in Label(m.name, systemImage: m.symbol).tag(m) }
+          }
+        }
+      } header: {
+        HStack {
+          Text("Cards")
+          Spacer()
+          Button("Restore Defaults") { model.restoreFeatured() }
+            .buttonStyle(.link).font(.caption)
+            .disabled(model.topMetrics == [.cpu, .memory])
+            .help("Show CPU on the left and Memory on the right")
+        }
+      }
+      Section {
+        ForEach(model.available) { m in
+          HStack(spacing: 0) {
+            Image(systemName: m.symbol).frame(width: 22).padding(.trailing, 6)
+              .accessibilityHidden(true)
+            Text(m.name)
+            Spacer()
+            Toggle(
+              "Show \(m.name) in the panel",
+              isOn: Binding(
+                get: { model.metrics.contains(m) }, set: { model.setVisible(m, $0) })
+            ).disabled(model.metrics == [m]).frame(width: Self.column)
+            Toggle(
+              "Show \(m.name) in the menu bar",
+              isOn: Binding(
+                get: { model.menuMetrics.contains(m) }, set: { model.pin(m, enabled: $0) })
+            ).frame(width: Self.column)
+          }.toggleStyle(.checkbox).labelsHidden()
+        }
+      } header: {
+        HStack(spacing: 0) {
+          Text("Readings")
+          Spacer()
+          Group {
+            Text("Panel")
+            Text("Menu bar")
+          }.font(.caption).foregroundStyle(.secondary).frame(width: Self.column)
+            .accessibilityHidden(true)
+        }
+      } footer: {
+        HStack(alignment: .firstTextBaseline) {
+          Text(
+            model.menuMetrics.count > 3
+              ? "macOS may hide a wide item when the menu bar is full."
+              : "The menu bar keeps the order you pick them in.")
+          Spacer()
+          Button("Icon Only") { model.clearMenu() }.buttonStyle(.link)
+            .disabled(model.menuMetrics.isEmpty).help("Take every reading out of the menu bar")
+        }.font(.caption)
+      }
+    }.formStyle(.grouped).scrollContentBackground(.hidden).scrollDisabled(true)
+      .fixedSize(horizontal: false, vertical: true)
+  }
+  private var general: some View {
+    Form {
+      Section {
+        Picker("Refresh", selection: $model.rate) {
+          ForEach([1, 2, 5, 10], id: \.self) {
+            Text(Duration.seconds($0).formatted(.units(allowed: [.seconds], width: .wide))).tag($0)
+          }
+        }
+        Picker("Appearance", selection: $model.theme) {
+          ForEach(["System", "Light", "Dark"], id: \.self) { Text($0).tag($0) }
+        }
+        LabeledContent("Transparency") {
+          if locked {
+            Text("Set by Accessibility")
+          } else {
+            HStack(spacing: 10) {
+              Slider(value: $model.transparency, in: 0...1).labelsHidden().frame(width: 130)
+                .accessibilityLabel("Panel transparency")
+              Text(model.transparency.formatted(.percent.precision(.fractionLength(0))))
+                .monospacedDigit().frame(width: 38, alignment: .trailing)
+            }
+          }
+        }
+        Toggle(
+          "Launch at login",
+          isOn: Binding(
+            get: { login == .enabled || login == .requiresApproval },
+            set: { enabled in
+              do {
+                if enabled {
+                  try SMAppService.mainApp.register()
+                } else {
+                  try SMAppService.mainApp.unregister()
+                }
+                error = ""
+              } catch let reason { error = reason.localizedDescription }
+              login = SMAppService.mainApp.status
+            }))
+        if login == .requiresApproval {
+          Button("Review Login Items") { SMAppService.openSystemSettingsLoginItems() }
+        }
+        if !error.isEmpty { Text(error).font(.caption) }
+      } footer: {
+        if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
+          Text("Watchie \(version)").font(.caption)
+        }
+      }
+    }.formStyle(.grouped).scrollContentBackground(.hidden).scrollDisabled(true)
+      .fixedSize(horizontal: false, vertical: true)
   }
 }

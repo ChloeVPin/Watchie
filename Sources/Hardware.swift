@@ -179,7 +179,7 @@ enum Hardware {
   static func fans(read: (String) -> Double?) -> Reading {
     let sensors = fanless ? [] : fanValues(read: read)
     guard let peak = sensors.max(by: { $0.value < $1.value }) else {
-      return Reading(nil, fanless ? "Fanless Mac" : "Fan sensors unavailable")
+      return Reading(nil, fanless ? "Fanless Mac" : "Fan sensors unavailable", absent: fanless)
     }
     return Reading(peak.value, peak.name + " · highest", breakdown: sensors)
   }

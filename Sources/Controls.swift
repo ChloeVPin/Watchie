@@ -265,7 +265,8 @@ struct AwakeSettings: View {
           "Prevents idle sleep while Watchie runs. Closing the lid or choosing Sleep still works. Keeping the display on uses more battery."
         )
       }
-    }.formStyle(.grouped).scrollContentBackground(.hidden).frame(height: 300)
+    }.formStyle(.grouped).scrollContentBackground(.hidden).scrollDisabled(true)
+      .fixedSize(horizontal: false, vertical: true)
   }
 }
 

@@ -236,7 +236,7 @@ private func battery() -> Reading {
       dict["Is Charging"] as? Bool == true
         ? "Charging" : dict["Power Source State"] as? String ?? "Internal battery")
   }
-  return Reading(nil, "No internal battery detected")
+  return Reading(nil, "No internal battery detected", absent: true)
 }
 private func graphics() -> Reading {
   var list: io_iterator_t = 0

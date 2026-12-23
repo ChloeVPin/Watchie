@@ -65,7 +65,7 @@ enum Metric: String, CaseIterable, Identifiable {
   }
   func display(_ value: Double) -> String {
     switch self {
-    case .temperature: value.formatted(.number.precision(.fractionLength(1))) + " °C"
+    case .temperature: value.formatted(.number.precision(.fractionLength(0))) + " °C"
     case .fans: value.formatted(.number.precision(.fractionLength(0))) + " RPM"
     case .io, .network: bytes(value) + "/s"
     case .thermal: ["Nominal", "Fair", "Serious", "Critical"][Int(value.clamped(to: 0...3))]
@@ -91,11 +91,14 @@ struct Reading {
   let value: Double?
   let note: String
   let breakdown: [SensorValue]
+  // This Mac has no such hardware, so there is nothing to wait for or show.
+  let absent: Bool
   init(
     _ value: Double? = nil, _ note: String = "Unavailable", breakdown: [SensorValue] = [],
-    pending: Bool = false
+    pending: Bool = false, absent: Bool = false
   ) {
     isPending = pending
+    self.absent = absent
     self.breakdown = breakdown
     self.value = value.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
     self.note = note

@@ -111,6 +111,28 @@ actor Recorder: Sampling {
     let restored = Monitor(source: Fixture())
     precondition(restored.topMetrics == [.network, .battery])
     precondition(restored.rows == [.cpu, .memory, .disk, .gpu, .thermal, .temperature, .fans, .io])
+    // Thermal joins Temperature once both have a reading, unless it has a card of its own.
+    restored.latest = await Fixture().sample(Metric.allCases, detail: nil)
+    precondition(restored.rows == [.cpu, .memory, .disk, .gpu, .temperature, .fans, .io])
+    precondition(restored.note(.temperature) == "CPU · highest · Nominal")
+    restored.latest.readings[.temperature] = Reading(nil, "No CPU sensor")
+    precondition(restored.rows.contains(.thermal))
+    // Hardware this Mac does not have takes no row, and only a pinned reading stays in Settings.
+    restored.latest.readings[.fans] = Reading(nil, "Fanless Mac", absent: true)
+    precondition(!restored.rows.contains(.fans) && !restored.available.contains(.fans))
+    restored.pin(.fans, enabled: true)
+    precondition(!restored.rows.contains(.fans) && restored.available.contains(.fans))
+    restored.pin(.fans, enabled: false)
+    restored.alerts.configure(.temperature, limit: 45)
+    restored.alerts.configure(.battery, limit: 81)
+    restored.latest.readings[.temperature] = Reading(45)
+    precondition(restored.isPastLimit(.temperature) && restored.isPastLimit(.battery))
+    restored.latest.readings[.temperature] = Reading(44)
+    restored.latest.readings[.battery] = Reading(82)
+    precondition(!restored.isPastLimit(.temperature) && !restored.isPastLimit(.battery))
+    restored.alerts.configure(.temperature, limit: nil)
+    restored.alerts.configure(.battery, limit: nil)
+    restored.pause()
     model.feature(.network, on: .right)
     precondition(model.topMetrics == [.battery, .network])
     model.selection = .network
@@ -261,11 +283,11 @@ actor Recorder: Sampling {
     model.settings = true
     try await Task.sleep(for: .milliseconds(350))
     print("Settings", delegate.panel.contentSize)
-    precondition(delegate.panel.contentSize.height > 575)
+    let list = delegate.panel.contentSize.height
     model.settingsSection = .general
     try await Task.sleep(for: .milliseconds(300))
-    precondition(delegate.panel.contentSize.height < 500)
-    model.settingsSection = .overview
+    precondition(delegate.panel.contentSize.height < list)
+    model.settingsSection = .metrics
     delegate.sleeping()
     precondition(model.stale && model.history.isEmpty)
     delegate.waking()
@@ -292,25 +314,36 @@ actor Recorder: Sampling {
     }
     model.pause()
     model.stale = false
+    // SHOTS=1 takes the pictures for the docs as macOS draws them, which needs Screen Recording.
+    let shots = ProcessInfo.processInfo.environment["SHOTS"] != nil
     let window = NSWindow(
-      contentRect: .init(x: 0, y: 0, width: 406, height: 500), styleMask: .borderless,
+      contentRect: .init(x: 0, y: 0, width: 406, height: 500),
+      styleMask: shots ? [.titled, .fullSizeContentView] : .borderless,
       backing: .buffered, defer: false)
-    let host = NSHostingView(
-      rootView: Panel(model: model).background(
-        LinearGradient(
-          colors: [Color(red: 1, green: 0.78, blue: 0.88), Color(red: 1, green: 0.20, blue: 0.30)],
-          startPoint: .top, endPoint: .bottom)))
+    let host = NSHostingView(rootView: Panel(model: model))
+    host.safeAreaRegions = []
     window.contentView = host
+    window.titleVisibility = .hidden
+    window.titlebarAppearsTransparent = true
     window.backgroundColor = .windowBackgroundColor
-    window.orderBack(nil)
+    if shots {
+      let sharpest = NSScreen.screens.max { $0.backingScaleFactor < $1.backingScaleFactor }!
+      window.setFrameOrigin(
+        NSPoint(x: sharpest.frame.minX + 100, y: sharpest.frame.minY + 100))
+      NSApp.setActivationPolicy(.regular)
+      NSApp.activate(ignoringOtherApps: true)
+      window.makeKeyAndOrderFront(nil)
+    } else {
+      window.orderBack(nil)
+    }
     for name in [
-      "pending-overview", "overview", "dark", "opaque", "transparent", "featured", "thermal",
-      "pending-cpu", "cpu", "temperature",
-      "io", "settings",
-      "slider", "general", "alerts", "awake", "menu", "all-menu",
+      "pending-overview", "overview", "dark", "past-limit", "opaque", "transparent", "featured",
+      "thermal", "pending-cpu", "cpu", "temperature", "io", "metrics", "metrics-dark", "general",
+      "alerts", "awake",
     ] {
-      window.appearance = NSAppearance(named: name == "dark" ? .darkAqua : .aqua)
-      model.transparency = ["opaque": 0.0, "transparent": 1.0, "slider": 0.38][name] ?? 0.06
+      window.appearance = NSAppearance(named: name.hasSuffix("dark") ? .darkAqua : .aqua)
+      model.transparency = ["opaque": 0.0, "transparent": 1.0][name] ?? 0.06
+      model.alerts.configure(.temperature, limit: name == "past-limit" ? 40 : nil)
       if name == "featured" {
         model.feature(.network, on: .left)
         model.feature(.battery, on: .right)
@@ -330,23 +363,14 @@ actor Recorder: Sampling {
         model.pause()
         model.stale = false
       }
-      if name == "settings" {
+      if name == "metrics" {
         model.settings = true
-        model.feature(.network, on: .left)
-        model.feature(.battery, on: .right)
+        model.settingsSection = .metrics
+        for m in [Metric.cpu, .memory] { model.pin(m, enabled: true) }
       }
       if name == "alerts" { model.settingsSection = .alerts }
       if name == "awake" { model.settingsSection = .awake }
       if name == "general" { model.settingsSection = .general }
-      if name == "menu" || name == "all-menu" {
-        model.settingsSection = .menuBar
-        for m in name == "menu" ? [Metric.cpu, .memory, .battery] : Metric.allCases {
-          model.pin(m, enabled: true)
-        }
-        model.pause()
-        model.stale = false
-      }
-      if name == "slider" { model.restoreFeatured() }
       model.latest = await model.source.sample(model.metrics, detail: model.selection)
       for (metric, reading) in model.latest.readings {
         model.history[metric] = History()
@@ -372,12 +396,21 @@ actor Recorder: Sampling {
       let rect = host.bounds
       print(name, rect)
       precondition(rect.width == 406 && rect.height > 250)
+      if shots {
+        try await Task.sleep(for: .milliseconds(250))
+        let camera = try Process.run(
+          URL(filePath: "/usr/sbin/screencapture"),
+          arguments: ["-x", "-l\(window.windowNumber)", "work/" + name + ".png"])
+        while camera.isRunning { try await Task.sleep(for: .milliseconds(20)) }
+        continue
+      }
       let bitmap = host.bitmapImageRepForCachingDisplay(in: rect)!
       host.cacheDisplay(in: rect, to: bitmap)
       try bitmap.representation(using: .png, properties: [:])!.write(
         to: URL(filePath: "work/" + name + ".png"))
     }
     model.clearMenu()
+    if shots { return }
     let opaque = try Data(contentsOf: URL(filePath: "work/opaque.png"))
     let transparent = try Data(contentsOf: URL(filePath: "work/transparent.png"))
     if !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency

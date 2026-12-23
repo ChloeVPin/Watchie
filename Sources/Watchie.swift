@@ -8,8 +8,8 @@ import SwiftUI
   let alerts = Alerts()
   let awake = AwakeSession()
   var settings = false
-  enum SettingsSection { case overview, menuBar, general, alerts, awake }
-  var settingsSection = SettingsSection.overview
+  enum SettingsSection { case metrics, alerts, awake, general }
+  var settingsSection = SettingsSection.metrics
   var visible = false
   var stale = false
   // Nobody reads a dark display, so only the metrics with an alert are sampled until it lights up.
@@ -77,7 +77,38 @@ import SwiftUI
     didSet { save(featured.ordered.map(\.rawValue), "featuredMetrics") }
   }
   var topMetrics: [Metric] { featured.ordered.filter(metrics.contains) }
-  var rows: [Metric] { metrics.filter { !featured.ordered.contains($0) } }
+  // What this Mac can measure. A pinned reading stays in reach, so it can be turned off.
+  var available: [Metric] {
+    Metric.allCases.filter { latest.readings[$0]?.absent != true || menuMetrics.contains($0) }
+  }
+  var rows: [Metric] {
+    metrics.filter {
+      !featured.ordered.contains($0) && latest.readings[$0]?.absent != true
+        && !($0 == .thermal && sharesRow)
+    }
+  }
+  // Thermal pressure puts a temperature in context, so it joins that row once both have a reading.
+  var sharesRow: Bool {
+    !featured.ordered.contains(.thermal)
+      && [Metric.temperature, .thermal].allSatisfy {
+        metrics.contains($0) && latest.readings[$0]?.value != nil
+      }
+  }
+  func note(_ metric: Metric) -> String {
+    let note = latest.readings[metric]?.note ?? ""
+    guard metric == .temperature, sharesRow, let level = latest.readings[.thermal]?.value else {
+      return note
+    }
+    return note + " · " + Metric.thermal.display(level)
+  }
+  // Past the limit of an alert the user set, whether or not notifications are allowed.
+  func isPastLimit(_ metric: Metric) -> Bool {
+    if metric == .temperature, sharesRow, isPastLimit(.thermal) { return true }
+    guard let limit = alerts.limits[metric.rawValue], let value = latest.readings[metric]?.value
+    else { return false }
+    let edge = limit * metric.alertUnit
+    return metric == .battery ? value <= edge : value >= edge
+  }
   func feature(_ metric: Metric, on side: FeaturedMetrics.Side) {
     setVisible(metric, true)
     featured[side] = metric
@@ -449,7 +480,7 @@ private final class CompactReadingsView: NSView {
     currentPanel = nil
     monitor.visible = false
     monitor.settings = false
-    monitor.settingsSection = .overview
+    monitor.settingsSection = .metrics
     if monitor.selection != nil { monitor.selection = nil } else { monitor.refresh() }
   }
 }
