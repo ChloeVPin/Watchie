@@ -339,7 +339,11 @@ struct Panel: View {
           solid || contrast == .increased ? 1 : 1 - model.transparency)
       }
       .environment(\.colorScheme, appearance)
-      .onExitCommand { model.back() }
+      .background {
+        // Escape goes back one screen. Left to itself, the popover closes from anywhere.
+        Button("Back") { model.back() }.keyboardShortcut(.cancelAction)
+          .opacity(0).accessibilityHidden(true)
+      }
   }
   private func item(_ metric: Metric, featured: Bool) -> some View {
     OverviewItem(
