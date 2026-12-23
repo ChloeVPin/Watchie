@@ -1,11 +1,6 @@
 .DS_Store
-/References/
 /work/
 *.xcuserstate
 xcuserdata/
 /Watchie.app/
-/AGENTS.md
-/Design/Watchie Review 2/
-/Design/preview.png
-/docs/seven-*.png
 __pycache__/

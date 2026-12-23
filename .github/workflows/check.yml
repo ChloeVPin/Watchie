@@ -1,0 +1,30 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
+jobs:
+  check:
+    name: Readings and disk image
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the readings
+        run: |
+          mkdir -p work
+          swiftc -swift-version 6 Sources/{Metrics,Collector,Hardware}.swift Tests/Checks.swift -o work/checks
+          work/checks
+      - name: Build the app and its disk image
+        run: bash Scripts/dmg.sh

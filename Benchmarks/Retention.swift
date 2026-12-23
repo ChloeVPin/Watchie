@@ -43,7 +43,7 @@ private struct AllMetricsProbe: Sampling {
         try? await Task.sleep(for: .milliseconds(220))
         if i.isMultiple(of: 2) {
           model.settings = true
-          model.settingsSection = .overview
+          model.settingsSection = .metrics
         } else {
           model.selection = .cpu
         }

@@ -1,32 +1,33 @@
-<img src="Design/Watchie-Liquid-Glass.png" alt="Watchie" width="64">
+<img src="Design/icon.png" alt="Watchie" width="64">
 
 # Watchie
 
+CPU, memory, temperature and more, one click away in your Mac’s menu bar.
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/dark.png">
-  <img align="right" width="320" src="docs/overview.png" alt="CPU and memory graphs above eight system readings">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.webp">
+  <img src="docs/panel-light.webp" alt="Watchie’s panel: a CPU card and a memory card, then a quiet row each for storage, network, battery, GPU, temperature, fans and disk" width="404">
 </picture>
 
-Track CPU, memory and disk activity in your Mac’s menu bar.
+## Download
 
-### Download
+**[Download Watchie for Mac](https://github.com/ChloeVPin/Watchie/releases/latest/download/Watchie.dmg)**, then drag it into Applications. One file for Apple silicon and Intel, macOS 14 or later.
 
-**[Download Watchie for Mac](https://github.com/ChloeVPin/Watchie/releases/latest/download/Watchie.dmg)** · [Release notes](https://github.com/ChloeVPin/Watchie/releases/latest)
-
-One DMG for Apple silicon and Intel Macs running macOS 14 or later. Open the DMG, drag Watchie into Applications, then open it from there.
-
-**macOS can’t verify Watchie** on first launch, because the app is ad hoc signed and hasn’t been notarized by Apple. If you trust the download:
+Watchie isn’t notarized by Apple, so macOS stops the first open. If you trust the download:
 
 1. Open Watchie once and close the warning with **Done**.
-2. Go to **System Settings → Privacy & Security**, scroll to **Security** and click **Open Anyway** next to Watchie.
+2. In **System Settings → Privacy & Security**, click **Open Anyway** next to Watchie.
 3. When the warning comes back, click **Open**.
 
 If macOS says the app is damaged or will harm your Mac, stop and [check Apple’s guidance](https://support.apple.com/en-us/102445).
 
-Click **CPU** to see the busiest of your own processes, or pin live readings in **Settings → Menu Bar**. macOS doesn’t let Watchie read system processes.
+## Use
 
-### Performance
+- **Click a reading** for its history. CPU and Memory also list your busiest processes.
+- **Pin readings** to the menu bar in Settings.
+- **Set an alert**, and a reading past your limit turns orange.
+- **Click the cup** to keep your Mac awake.
 
-Watchie averaged [0.43% idle CPU](docs/Performance.md) on an M2 MacBook Air with all ten readings updating every second.
+Everything stays on your Mac. With all ten readings updating every second, Watchie used [0.43% of one CPU core](docs/Performance.md) on an M2 MacBook Air.
 
-[Build and test](docs/Build.md) · [Alerts and Keep Awake](docs/Build.md#controls) · [MIT License](LICENSE)
+[Guide](docs/Guide.md) · [Build and test](docs/Build.md) · [MIT License](LICENSE)
