@@ -378,6 +378,7 @@ private final class CompactReadingsView: NSView {
     button.font = .monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
     monitor.dismiss = { [weak self] in self?.currentPanel?.close() }
     monitor.changed = { [weak self] in self?.updateLabel() }
+    monitor.awake.resume()
     monitor.awake.changed = { [weak self] in self?.updateLabel() }
     monitor.themed = { [weak self] in self?.currentPanel?.appearance = self?.monitor.appearance }
     updateLabel()
@@ -393,7 +394,7 @@ private final class CompactReadingsView: NSView {
     center.addObserver(
       self, selector: #selector(lit), name: NSWorkspace.screensDidWakeNotification, object: nil)
   }
-  func applicationWillTerminate(_ notification: Notification) { monitor.awake.stop() }
+  func applicationWillTerminate(_ notification: Notification) { monitor.awake.release() }
   @objc func sleeping() { monitor.pause() }
   @objc func waking() {
     monitor.awake.checkTime()

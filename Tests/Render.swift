@@ -88,11 +88,25 @@ actor Recorder: Sampling {
     let session = model.awake
     session.start(seconds: 86400, display: false)
     precondition(session.active && (session.end?.timeIntervalSinceNow ?? 0) > 86390)
-    session.start(seconds: nil, display: true)
+    session.start(seconds: 0.1, display: false)
+    session.start()
+    try await Task.sleep(for: .milliseconds(250))
+    session.checkTime()
     precondition(session.active && session.display && session.end == nil)
-    session.stop()
+    session.release()
+    let relaunched = AwakeSession()
+    relaunched.resume()
+    precondition(relaunched.active && relaunched.display && relaunched.end == nil)
+    relaunched.stop()
+    session.resume()
     precondition(!session.active)
+    session.start(seconds: nil, display: false)
+    session.release()
+    session.resume()
+    precondition(session.active && !session.display && session.end == nil)
     session.start(seconds: 2, display: false)
+    relaunched.resume()
+    precondition(!relaunched.active)
     precondition(session.active)
     try await Task.sleep(for: .milliseconds(2300))
     precondition(!session.active)
@@ -339,7 +353,7 @@ actor Recorder: Sampling {
     for name in [
       "pending-overview", "overview", "dark", "past-limit", "opaque", "transparent", "featured",
       "thermal", "pending-cpu", "cpu", "temperature", "io", "metrics", "metrics-dark", "general",
-      "alerts", "awake",
+      "alerts", "awake", "awake-active",
     ] {
       window.appearance = NSAppearance(named: name.hasSuffix("dark") ? .darkAqua : .aqua)
       model.transparency = ["opaque": 0.0, "transparent": 1.0][name] ?? 0.06
@@ -370,6 +384,7 @@ actor Recorder: Sampling {
       }
       if name == "alerts" { model.settingsSection = .alerts }
       if name == "awake" { model.settingsSection = .awake }
+      if name == "awake-active" { session.start() }
       if name == "general" { model.settingsSection = .general }
       model.latest = await model.source.sample(model.metrics, detail: model.selection)
       for (metric, reading) in model.latest.readings {
@@ -409,6 +424,7 @@ actor Recorder: Sampling {
       try bitmap.representation(using: .png, properties: [:])!.write(
         to: URL(filePath: "work/" + name + ".png"))
     }
+    session.stop()
     model.clearMenu()
     if shots { return }
     let opaque = try Data(contentsOf: URL(filePath: "work/opaque.png"))

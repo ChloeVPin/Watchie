@@ -11,7 +11,16 @@ import UserNotifications
   private(set) var display = false
   var error: String?
   var active: Bool { token != 0 }
-  func start(seconds: TimeInterval?, display: Bool) {
+  private static let resumeKey = "untilStoppedDisplay"
+
+  func resume() {
+    guard let display = UserDefaults.standard.object(forKey: Self.resumeKey) as? Bool else {
+      return
+    }
+    start(seconds: nil, display: display)
+  }
+
+  func start(seconds: TimeInterval? = nil, display: Bool = true) {
     guard seconds.map({ $0.isFinite && $0 > 0 }) ?? true else {
       error = "Choose a future time."
       return
@@ -27,18 +36,25 @@ import UserNotifications
       error = "macOS declined the sleep assertion (\(result))."
       return
     }
-    stop()
+    release()
+    UserDefaults.standard.set(seconds == nil ? display : nil, forKey: Self.resumeKey)
     self.display = display
     token = next
     if let seconds {
       end = Date().addingTimeInterval(seconds)
       expiration = Task { [weak self] in
         do { try await Task.sleep(for: .seconds(seconds)) } catch { return }
+        guard !Task.isCancelled else { return }
         self?.stop()
       }
     }
   }
   func stop() {
+    UserDefaults.standard.removeObject(forKey: Self.resumeKey)
+    release()
+  }
+
+  func release() {
     expiration?.cancel()
     expiration = nil
     if active { IOPMAssertionRelease(token) }
@@ -219,9 +235,9 @@ extension Metric {
 
 struct AwakeSettings: View {
   let session: AwakeSession
-  @State private var duration = 60
+  @State private var duration = 0
   @State private var date = Date().addingTimeInterval(7200)
-  @State private var display = false
+  @State private var display = true
   var body: some View {
     Form {
       Section {
@@ -232,7 +248,7 @@ struct AwakeSettings: View {
           if let end = session.end {
             LabeledContent("Ends") { Text(end.formatted(date: .abbreviated, time: .shortened)) }
           } else {
-            Text("Until stopped or Watchie quits")
+            Text("Until stopped · Resumes when Watchie opens")
           }
           Button("Stop Keep Awake") { session.stop() }
         } else {
@@ -262,7 +278,7 @@ struct AwakeSettings: View {
         Text("Keep Awake")
       } footer: {
         Text(
-          "Prevents idle sleep while Watchie runs. Closing the lid or choosing Sleep still works. Keeping the display on uses more battery."
+          "Only “Until stopped” resumes when Watchie reopens. Closing the lid or choosing Sleep still works. Keeping the display on uses more battery."
         )
       }
     }.formStyle(.grouped).scrollContentBackground(.hidden).scrollDisabled(true)

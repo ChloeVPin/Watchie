@@ -483,7 +483,6 @@ private struct ProcessIcon: View {
   }
 }
 
-// Starts and stops Keep Awake from the header. A date, or keeping the display on, is in Settings.
 private struct AwakeMenu: View {
   let model: Monitor
   private var on: Bool { model.awake.active }
@@ -494,17 +493,24 @@ private struct AwakeMenu: View {
           model.awake.end.map { "On until \($0.formatted(date: .omitted, time: .shortened))" }
             ?? "On until stopped"
         ) {
+          Text(model.awake.display ? "Mac and display awake" : "Mac awake")
+          if !model.awake.display || model.awake.end != nil {
+            Button("Keep Mac and Display Awake Until Stopped") { model.awake.start() }
+          }
           Button("Stop Keep Awake") { model.awake.stop() }
         }
       } else {
-        Section("Keep Awake") {
+        Section("Mac and display") {
+          Button("Until stopped") { model.awake.start() }
+        }
+        Section("Mac only") {
           ForEach([15, 60, 240, 480], id: \.self) { minutes in
             Button(
               Duration.seconds(minutes * 60).formatted(
                 .units(allowed: [.hours, .minutes], width: .wide))
             ) { model.awake.start(seconds: Double(minutes) * 60, display: false) }
           }
-          Button("Until stopped") { model.awake.start(seconds: nil, display: false) }
+          Button("Until stopped (Mac only)") { model.awake.start(seconds: nil, display: false) }
         }
       }
       Divider()
