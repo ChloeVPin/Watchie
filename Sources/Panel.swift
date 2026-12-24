@@ -493,7 +493,7 @@ private struct AwakeMenu: View {
           model.awake.end.map { "On until \($0.formatted(date: .omitted, time: .shortened))" }
             ?? "On until stopped"
         ) {
-          Text(model.awake.display ? "Mac and display awake" : "Mac awake")
+          Text(model.awake.display ? "Mac and display awake" : "Mac awake · Display can sleep")
           if !model.awake.display || model.awake.end != nil {
             Button("Keep Mac and Display Awake Until Stopped") { model.awake.start() }
           }
@@ -502,15 +502,12 @@ private struct AwakeMenu: View {
       } else {
         Section("Mac and display") {
           Button("Until stopped") { model.awake.start() }
-        }
-        Section("Mac only") {
           ForEach([15, 60, 240, 480], id: \.self) { minutes in
             Button(
               Duration.seconds(minutes * 60).formatted(
                 .units(allowed: [.hours, .minutes], width: .wide))
-            ) { model.awake.start(seconds: Double(minutes) * 60, display: false) }
+            ) { model.awake.start(seconds: Double(minutes) * 60) }
           }
-          Button("Until stopped (Mac only)") { model.awake.start(seconds: nil, display: false) }
         }
       }
       Divider()

@@ -18,7 +18,7 @@ Hiding a reading removes its limit.
 
 ## Keep Awake
 
-Click the cup and choose **Until stopped** to keep the Mac and display awake. Choose **Mac only** to let the display sleep. **More Options** lets you set an end time and choose whether to keep the display on.
+Click the cup and choose **Until stopped** or a timer to keep the Mac and display awake. To let the display sleep, open **More Options**, turn off **Keep display on**, then click **Start Keep Awake**.
 
 Quitting Watchie lets the Mac sleep. When Watchie opens again, only **Until stopped** sessions resume. Choose **Stop Keep Awake** to end one. Closing the lid or choosing Sleep still works.
 

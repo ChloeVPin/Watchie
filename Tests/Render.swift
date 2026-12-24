@@ -88,6 +88,12 @@ actor Recorder: Sampling {
     let session = model.awake
     session.start(seconds: 86400, display: false)
     precondition(session.active && (session.end?.timeIntervalSinceNow ?? 0) > 86390)
+    for minutes in [15, 60, 240, 480] {
+      let seconds = Double(minutes) * 60
+      session.start(seconds: seconds)
+      precondition(
+        session.active && session.display && (session.end?.timeIntervalSinceNow ?? 0) > seconds - 1)
+    }
     session.start(seconds: 0.1, display: false)
     session.start()
     try await Task.sleep(for: .milliseconds(250))
@@ -104,10 +110,10 @@ actor Recorder: Sampling {
     session.release()
     session.resume()
     precondition(session.active && !session.display && session.end == nil)
-    session.start(seconds: 2, display: false)
+    session.start(seconds: 2)
     relaunched.resume()
     precondition(!relaunched.active)
-    precondition(session.active)
+    precondition(session.active && session.display)
     try await Task.sleep(for: .milliseconds(2300))
     precondition(!session.active)
     print("Alert and power checks passed")
